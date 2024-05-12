@@ -1,0 +1,95 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+.overlay {
+  height: 100%;
+  width: 100%;
+  display: block;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #444444c4;
+}
+
+
+.modal-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 5px;
+  // width: max-content;
+
+  &.small {
+    // min-width: 304px;
+    // max-width: 304px;
+  }
+
+  &.large {
+    // min-width: 600px;
+    // max-width: 600px;
+  }
+}
+
+.modal-close {
+  text-decoration: none;
+  transition: 0.3s;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+  color: #f1f1f1;
+}
+
+
+.modal-header .title {
+  padding: 14px 24px 18px 24px
+}
+
+.modal-body {
+
+  &.small {
+    padding: 16px 24px;
+  }
+
+  &.large {
+    padding: 16px 40px;
+  }
+}
+
+.modal-footer {
+
+  &.small {
+    padding: 0 16px 16px 16px;
+  }
+
+  &.small>*,
+  &.small>.footer-buttons>* {
+    display: block;
+  }
+
+  &.small>*:not(:last-child),
+  &.small>.footer-buttons>*:not(:last-child) {
+    margin-bottom: 16px;
+  }
+
+  &.large {
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+
+    .footer-buttons {
+      display: flex;
+
+      *:not(:last-child) {
+        margin-right: 16px;
+      }
+    }
+  }
+
+}

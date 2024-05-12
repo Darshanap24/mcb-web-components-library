@@ -1,0 +1,24 @@
+@import "../../../assets/scss/main.scss";
+
+.two-column-container {
+  ::ng-deep .grid.reverse-grid {
+    direction: rtl;
+  }
+  .column-one-container {
+    // grid-column: 1/7;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  .column-two-container {
+    .content-body {
+      direction: initial;
+    }
+
+    @media screen and (min-width: $tablet-min-width) and (max-width: $laptop-max-width) {
+      grid-column: 3/7;
+    }
+  }
+}

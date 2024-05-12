@@ -1,0 +1,7 @@
+{
+  "authToken": "4cbd7cd656740c2000fd6c8979e53713",
+  "dsmHost": "mcb.invisionapp.com",
+  "organization": "the-mauritius-commercial-bank-ltd",
+  "outputDir": ".dsm",
+  "storyPath": "./projects/mcb-web-ui/src/lib/**/*.stories.ts"
+}

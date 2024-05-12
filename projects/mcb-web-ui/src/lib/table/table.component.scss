@@ -1,0 +1,135 @@
+.table-borderless > :not(caption) > * > * {
+  border-bottom-width: 0;
+}
+.table > :not(caption) > * > * {
+  padding: 0.6rem 0.6rem;
+  background-color: var(--bs-table-bg);
+  box-shadow: inset 0 0 0 9999px transparent;
+  text-align: start;
+}
+
+.table-container {
+  --background-color: white;
+  --separator-color: #f3f3f3;
+  --table-stripe-color: #f9f9f9;
+  --gray-text-color: #565656;
+
+  font-family: Arial, serif;
+
+  height: auto;
+  width: 100%;
+  display: block;
+  background-color: var(--background-color);
+  border-radius: 5px;
+  border: 2px solid var(--separator-color);
+  overflow: auto;
+
+  table {
+    color: var(--black-text-color);
+    margin: 0;
+    width: 100%;
+    caption-side: bottom;
+    border-collapse: collapse;
+  }
+
+  thead {
+    border-bottom: 2px solid var(--separator-color);
+    height: 48px;
+    background: #f9f9f9;
+
+    th {
+      padding: 12px 16px;
+    }
+  }
+
+  tbody {
+    tr {
+      background-color: #ffffff;
+      height: 48px;
+    }
+
+    tr:not(:first-child),
+    tr:not(:last-child) {
+      border-bottom: 3px solid #f9f9f9;
+    }
+
+    td {
+      padding: 12px 16px;
+    }
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 30px !important;
+  }
+
+  th:last-child,
+  td:last-child {
+    text-align: center;
+    padding-right: 30px;
+  }
+
+  td {
+    button {
+      border: none;
+      color: var(--gray-text-color);
+      background: transparent;
+      cursor: pointer;
+    }
+  }
+
+  .no-data-table-container {
+    display: table-caption;
+
+    .no-data-table-text {
+      color: var(--gray-text-color);
+      padding: 20px 0;
+      margin-bottom: 0;
+      text-align: center;
+      font-size: 17px;
+      margin-top: 0;
+    }
+  }
+
+  tbody,
+  td,
+  tfoot,
+  th,
+  thead,
+  tr {
+    font-size: 15px;
+  }
+
+  @media screen and (max-width: 800px) {
+    table {
+      border: 1px solid transparent;
+      box-shadow: none;
+      thead {
+        display: none;
+      }
+      tbody {
+        tr.table-row {
+          border-bottom: 2px solid var(--separator-color);
+        }
+        tr {
+          td:first-child {
+            padding-top: 15px !important;
+          }
+          td:before {
+            content: attr(data-label);
+            float: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: bold;
+          }
+          td {
+            display: block;
+            text-align: right;
+            font-size: 14px;
+            padding: 7.5px 10px !important;
+          }
+        }
+      }
+    }
+  }
+}

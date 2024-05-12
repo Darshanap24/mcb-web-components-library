@@ -1,0 +1,16 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+$tag-background: #e5e6e6;
+
+.tag {
+  padding: 4px 8px;
+  border-radius: 2px;
+  background-color: $tag-background;
+  display: inline-block;
+  cursor: pointer;
+
+  &.selected {
+    background-color: $black;
+  }
+}

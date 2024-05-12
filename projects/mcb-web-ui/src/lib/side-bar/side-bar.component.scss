@@ -1,0 +1,489 @@
+@import "../../../../../dsm-token/dsm-styles.scss";
+@import "../../../assets/scss/main.scss";
+
+.sidebar-container {
+  display: inline-block;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-right: 1px solid #e7e7e7;
+  width: 288px;
+
+  @media screen and (max-width: $mobile-max-width) {
+    right: 0;
+    bottom: auto;
+    width: auto;
+  }
+
+  &.active {
+    bottom: 0;
+  }
+
+  &.closed {
+    @media screen and (min-width: $tablet-min-width) and (max-width: $laptop-max-width) {
+      max-width: 72px;
+    }
+  }
+
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  .nav-container {
+    box-sizing: border-box;
+    display: block;
+    font-family: "lato-regular";
+
+    .h-icon {
+      width: 100%;
+      max-width: 24px;
+      cursor: pointer;
+    }
+
+    .app-logo-section {
+      display: flex;
+      align-items: center;
+
+      @media screen and (max-width: $laptop-max-width) {
+        flex-direction: column;
+      }
+
+      @media screen and (min-width: $tablet-min-width) and (max-width: $laptop-max-width) {
+        &.active {
+          align-items: flex-start;
+        }
+      }
+
+      @media screen and (max-width: $mobile-max-width) {
+        border-bottom: 1px solid #efefef;
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .logo-container {
+        padding: 24px 24px 0 24px;
+        display: flex;
+        align-items: center;
+
+        @media screen and (max-width: $mobile-max-width) {
+          padding: 0 16px;
+        }
+
+        @media screen and (min-width: $tablet-min-width) and (max-width: $laptop-max-width) {
+          padding-top: 16px;
+          &.inactive {
+            padding: 0 12px 32px 12px;
+          }
+        }
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px;
+      }
+
+      .app-name {
+        margin-left: 16px;
+
+        @media screen and (max-width: $laptop-max-width) {
+          display: none;
+        }
+
+        @media screen and (max-width: $mobile-max-width) {
+          display: block;
+          margin-left: 16px;
+        }
+      }
+
+      .logo-container {
+        .active {
+          display: block;
+          margin-left: 16px;
+        }
+      }
+
+      .hamburger-btn {
+        background-color: transparent;
+        padding: 24px 24px 32px 24px;
+        border: none;
+        outline: none;
+        display: none;
+
+        @media screen and (max-width: $laptop-max-width) {
+          display: block;
+        }
+
+        @media screen and (max-width: $mobile-max-width) {
+          border-right: 1px solid #efefef;
+          padding: 16px;
+        }
+
+        .hamburger-tab {
+          display: none;
+
+          @media screen and (min-width: $tablet-min-width) and (max-width: $laptop-max-width) {
+            display: block;
+          }
+        }
+
+        .hamburger {
+          display: block;
+
+          @media screen and (min-width: $tablet-min-width) and (max-width: $laptop-max-width) {
+            display: none;
+          }
+        }
+      }
+
+      .close-btn {
+        background-color: transparent;
+        padding: 16px 24px;
+        border: none;
+        outline: none;
+        display: none;
+        align-self: flex-end;
+
+        @media screen and (max-width: $laptop-max-width) {
+          display: block;
+        }
+
+        @media screen and (max-width: $mobile-max-width) {
+          border-right: 1px solid #efefef;
+          padding: 16px;
+          background-color: #f9f9f9;
+        }
+
+        .close-tab {
+          display: none;
+
+          @media screen and (min-width: $tablet-min-width) and (max-width: $laptop-max-width) {
+            display: block;
+          }
+        }
+
+        .close {
+          display: block;
+
+          @media screen and (min-width: $tablet-min-width) and (max-width: $laptop-max-width) {
+            display: none;
+          }
+        }
+      }
+
+      .search-btn {
+        display: none;
+
+        @media screen and (min-width: $tablet-min-width) and (max-width: $laptop-max-width) {
+          display: block;
+          background-color: transparent;
+          padding: 0 24px 32px 24px;
+          border: none;
+          outline: none;
+        }
+      }
+
+      .menu-btn {
+        display: none;
+
+        @media screen and (min-width: $tablet-min-width) and (max-width: $laptop-max-width) {
+          display: block;
+          background-color: transparent;
+          padding: 8px 24px 16px 24px;
+          border: none;
+          outline: none;
+        }
+      }
+    }
+
+    .main-section {
+      // padding: 24px;
+      display: block;
+
+      @media screen and (max-width: $laptop-max-width) {
+        display: none;
+      }
+
+      @media screen and (max-width: $mobile-max-width) {
+        // padding: 16px;
+      }
+
+      &.active {
+        display: block;
+      }
+
+      .menu {
+        display: block;
+        max-height: 342px;
+        overflow-y: scroll;
+
+        &::-webkit-scrollbar {
+          -webkit-appearance: none;
+          width: 4px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background-color: #efefef;
+          border-radius: 20px;
+        }
+
+        ul {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+          display: flex;
+          height: 100%;
+          gap: 8px;
+          flex-direction: column;
+
+          li {
+            font-size: 16px;
+            letter-spacing: 0;
+            font-family: "lato-regular";
+            line-height: 24px;
+            padding: 0 24px;
+
+            @media screen and (max-width: $mobile-max-width) {
+              padding: 0 16px;
+            }
+
+            &.menu-group {
+              border-bottom: 1px solid #cbcbcb;
+            }
+
+            .menu-item {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              padding: 8px 16px;
+              cursor: pointer;
+            }
+
+            .menu-item:hover {
+              border-radius: 4px;
+              background-color: #f1f1f1;
+            }
+
+            .nested-menu {
+              border-left: 1px solid #e7e7e7;
+              display: flex;
+              align-items: flex-start;
+              // gap: 16px;
+              flex-direction: column;
+              // padding-left: 24px;
+              margin-left: 26px;
+              margin-bottom: 8px;
+            }
+
+            .nested-item {
+              padding: 8px 0px 16px 24px;
+
+              &:last-child {
+                padding-bottom: 0;
+              }
+
+              &.subnav-active {
+                a {
+                  color: #dc143d;
+                }
+              }
+
+              &:hover {
+                a {
+                  color: #dc143d;
+                }
+              }
+
+              a {
+                color: #6d6e6f;
+                text-decoration: none;
+                font-family: "lato-regular";
+                font-size: 16px;
+                line-height: 24px;
+              }
+            }
+
+            .item {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            }
+
+            &:last-child {
+              margin-right: 0;
+            }
+
+            .item a {
+              color: #2e3031;
+              text-decoration: none;
+              max-width: 172px;
+              overflow-wrap: anywhere;
+            }
+
+            .item.active {
+              a {
+                color: #dc143d;
+              }
+            }
+          }
+        }
+
+        .collapsible {
+          transform: rotate(90deg);
+
+          &.rotate-arrow {
+            transform: rotate(-90deg);
+          }
+        }
+      }
+
+      .search-btn {
+        display: none;
+        background-color: transparent;
+        border: none;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        width: 24px;
+      }
+
+      .search-input-container {
+        display: flex;
+        padding: 8px;
+        justify-content: space-between;
+        flex: 1;
+        align-items: center;
+        border: 1px solid #cbcbcb;
+        border-radius: 4px;
+        margin: 24px;
+        margin-bottom: 32px;
+
+        @media screen and (max-width: $mobile-max-width) {
+          margin: 16px;
+        }
+
+        input {
+          flex: 1;
+          background: transparent;
+          border: none;
+          outline: none;
+          padding: 0 8px;
+          height: 24px;
+          font-size: 16px;
+          line-height: 24px;
+          letter-spacing: 0;
+          font-family: "lato-regular";
+        }
+
+        input::placeholder {
+          color: #a3a3a3;
+        }
+      }
+    }
+  }
+
+  .user-open-state {
+    display: flex;
+    align-items: center;
+    padding: 14px 24px;
+    border-top: 1px solid #e7e7e7;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #f9f9f9;
+    }
+
+    @media screen and (max-width: $mobile-max-width) {
+      display: none;
+      padding: 16px;
+
+      &.active {
+        display: flex;
+        align-items: center;
+        padding: 14px 24px;
+        border-top: 1px solid #cbcbcb;
+      }
+    }
+
+    @media screen and (max-width: $laptop-max-width) {
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .user-icon-holder {
+      position: relative;
+
+      .badge {
+        top: -5px;
+        right: -5px;
+      }
+    }
+
+    .user-details {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+
+      @media screen and (max-width: $laptop-max-width) {
+        display: none;
+
+        &.active {
+          display: flex;
+          width: 100%;
+          justify-content: space-between;
+        }
+      }
+
+      .user-info {
+        display: flex;
+        flex-direction: column;
+        margin-left: 16px;
+        margin-right: 16px;
+        width: auto;
+
+        .name {
+          color: #000000;
+          font-size: 14px;
+          letter-spacing: 0;
+          line-height: 20px;
+          font-family: "lato-bold";
+        }
+
+        .designation {
+          color: #55585a;
+          font-family: "lato-regular";
+          font-size: 14px;
+          letter-spacing: 0;
+          line-height: 20px;
+        }
+      }
+    }
+  }
+
+  .badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #000000;
+    color: #ffffff;
+    font-size: 9px;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+  }
+
+  ::ng-deep .card-container {
+    height: 100%;
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+  }
+}

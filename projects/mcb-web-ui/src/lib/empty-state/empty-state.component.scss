@@ -1,0 +1,62 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+.empty-state-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto;
+  max-width: 305px;
+  width: 100%;
+  height: 100%;
+
+  .image-container {
+    margin-bottom: 36px;
+
+    &.medium {
+      width: 100%;
+    }
+
+    &.small {
+      width: 305px;
+    }
+
+    img {
+      width: 100%;
+    }
+  }
+
+  .title {
+    margin-bottom: 19px;
+  }
+
+  .description {
+    margin-bottom: 16px;
+  }
+
+  @media screen and (min-width: $tablet-max-width) {
+    max-width: 328px;
+
+    .image-container {
+      width: 255px;
+    }
+  }
+
+  @media screen and (min-width: $laptop-max-width) {
+    max-width: 304px;
+
+    .image-container {
+      width: 236px;
+    }
+  }
+
+  @media screen and (min-width: $desktophd-min-width) {
+    max-width: 416px;
+
+    .image-container {
+      width: 323px;
+    }
+  }
+}

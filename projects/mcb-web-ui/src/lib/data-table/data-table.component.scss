@@ -1,0 +1,21 @@
+.data-table {
+  .table-header,
+  .table-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    min-height: 48px;
+    font-size: 11px;
+  }
+  .table-header {
+    letter-spacing: 0.4px;
+  }
+  .table-row {
+    border-bottom: 1px solid rgba(#979797, 0.1);
+    cursor: pointer;
+  }
+  .col {
+    display: flex;
+    align-items: center;
+  }
+}

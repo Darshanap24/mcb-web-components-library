@@ -1,0 +1,22 @@
+<div class="alert {{variant}}">
+  <div class="wrapper">
+    <div class="alert-header">
+      <img [src]="alertIcon" />
+      <div class="content">
+        <span class="title">
+          <dsm-typography variant="body2" *ngIf="title" fontFamily="lato-bold">{{title}}</dsm-typography>
+        </span>
+        <span class="description">
+          <dsm-typography *ngIf="description" variant="body2" color="support" fontFamily="lato-regular">{{description}}
+          </dsm-typography>
+        </span>
+        <div class="alert-link" *ngIf="showLink">
+          <a [href]="link" class="btn-link">Button</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="close" (click)="closeAlert()">
+    <img src="assets/icons/close_outlined.svg" />
+  </div>
+</div>

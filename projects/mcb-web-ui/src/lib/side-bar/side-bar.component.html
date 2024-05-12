@@ -1,0 +1,144 @@
+<div
+  class="sidebar-container"
+  [ngClass]="{ active: toggleMenu, closed: !toggleMenu }"
+>
+  <dsm-card type="default">
+    <div class="wrapper">
+      <div class="nav-container">
+        <div class="app-logo-section" [ngClass]="{ active: toggleMenu }">
+          <button
+            class="hamburger-btn"
+            *ngIf="!toggleMenu"
+            (click)="toggleSideMenu()"
+          >
+            <img
+              class="h-icon hamburger-tab"
+              src="assets/icons/action_Sign_Outlined.svg"
+            />
+            <img
+              class="h-icon hamburger"
+              src="assets/icons/hamburger_menu.svg"
+            />
+          </button>
+          <button
+            class="close-btn"
+            *ngIf="toggleMenu"
+            (click)="toggleSideMenu()"
+          >
+            <img
+              class="h-icon close-tab"
+              src="assets/icons/action_Sign_Out_Outlined.svg"
+            />
+            <img class="h-icon close" src="assets/icons/close_outlined.svg" />
+          </button>
+
+          <div class="logo-container" [ngClass]="{ inactive: !toggleMenu }">
+            <img class="logo" [src]="logo" />
+            <dsm-typography
+              variant="body1"
+              fontFamily="lato-bold"
+              display="block"
+              [class]="toggleMenu ? 'active' : 'app-name'"
+              >{{ appName }}</dsm-typography
+            >
+          </div>
+
+          <button
+            class="search-btn"
+            *ngIf="!toggleMenu && showSearch"
+            (click)="toggleSearchBtn()"
+          >
+            <img class="h-icon search" src="assets/icons/search.svg" />
+          </button>
+
+          <ng-container *ngIf="!toggleMenu && showIcons">
+            <button
+              class="menu-btn"
+              *ngFor="let item of items; let i = index"
+              (click)="activateMenuItem(item)"
+            >
+              <img [src]="item.icon" *ngIf="!item.active" />
+              <img [src]="item.activeIcon" *ngIf="item.active" />
+            </button>
+          </ng-container>
+        </div>
+
+        <div class="main-section" [ngClass]="{ active: toggleMenu }">
+          <div class="search-input-container" *ngIf="showSearch">
+            <img class="h-icon search" src="assets/icons/search.svg" />
+            <input type="text" placeholder="Search" #search />
+          </div>
+
+          <nav class="menu">
+            <ul *ngIf="items">
+              <li
+                #menuGroup
+                *ngFor="let item of items; let i = index"
+                id="menu-group-{{ item.groupId }}"
+              >
+                <span
+                  class="menu-item"
+                  (click)="handleNavClick(item)"
+                  (mouseover)="handleMouseOverNav(item)"
+                  (mouseout)="handleMouseOutNav(item)"
+                >
+                  <span class="item" [ngClass]="{ active: item.active }">
+                    <img [src]="item.icon" *ngIf="showIcons && !item.active" />
+                    <img
+                      [src]="item.activeIcon"
+                      *ngIf="showIcons && item.active"
+                    />
+                    <a href="javascript:void(0);">{{ item.title }}</a>
+                  </span>
+                  <img
+                    src="assets/icons/pg_right_arrow_faded.svg"
+                    *ngIf="item.children"
+                    class="collapsible"
+                    [ngClass]="{ 'rotate-arrow': item.collapsed }"
+                  />
+                </span>
+                <div
+                  *ngIf="item.children && item.collapsed"
+                  class="nested-menu"
+                >
+                  <span
+                    class="nested-item"
+                    *ngFor="let subitem of item.children"
+                    [ngClass]="{ 'subnav-active': subitem.active }"
+                    (click)="handleSubNav(subitem, item)"
+                  >
+                    <a href="javascript:void(0);">{{ subitem.title }}</a>
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="user-open-state" [ngClass]="{ active: toggleMenu }">
+        <ng-container *ngIf="showUserMenu && showUserMenu == true">
+          <div class="user-icon-holder">
+            <div class="user">
+              <dsm-avatars
+                size="medium"
+                variant="image"
+                [imageUrls]="user.image"
+              >
+              </dsm-avatars>
+            </div>
+            <div class="badge">
+              <dsm-badge text="8" color="danger"></dsm-badge>
+            </div>
+          </div>
+          <div class="user-details" [ngClass]="{ active: toggleMenu }">
+            <div class="user-info">
+              <span class="name">{{ user.name }}</span>
+              <span class="designation">{{ user.designation }}</span>
+            </div>
+            <img class="h-icon down-arrow" src="assets/icons/down-arrow.svg" />
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </dsm-card>
+</div>

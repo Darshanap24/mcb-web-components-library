@@ -1,0 +1,61 @@
+.container{ 
+    width: 500px;
+}
+
+.subtitle-text{
+    display: block;
+    margin-top: 48px;
+}
+
+.rate-card {
+    display: flex;
+    margin: 40px 0;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-container{
+    max-width: 64px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.item-name {
+    margin-top: 10px;
+}
+
+.feedback {
+    margin: 24px 0;
+}
+
+.modal-footer {
+    text-align: right;
+}
+
+
+.success-container{
+    padding: 80px 32px;
+    text-align: 'center';
+    .success-icon{
+        text-align: center;
+        margin-bottom: 15px;
+        .icon{
+            width: 135px;
+            height: 135px;
+        }
+    }
+
+    .title{ 
+        text-align: center;
+    }
+    .subtitle{ 
+        text-align: center;
+        width: 321px;
+        margin-top: 20px;
+    }
+
+    .close-btn {
+        text-align: center;
+    margin-top: 40px;
+    }
+}

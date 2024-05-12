@@ -1,0 +1,144 @@
+<div class="select-input-container">
+  <!-- Dropdown label -->
+  <div *ngIf="label && label.length > 0" class="label-container">
+    <dsm-typography variant="body1" color="support"
+      >{{ label }}
+    </dsm-typography>
+    <span class="star" *ngIf="required"> *</span>
+    <img *ngIf="showInfoIcon" src="assets/icons/info.svg" />
+    <span *ngIf="!required" class="optional">(Optional)</span>
+  </div>
+
+  <!-- Dropdown Container starts -->
+  <div
+    [dropdownTriggerFor]="dropdown"
+    id="select-input"
+    class="select-container"
+    [ngClass]="{
+      disabled: disabled,
+      readonly: readOnly,
+      'multi-select': multiple
+    }"
+    tabindex="1"
+  >
+    <!-- (click)="handleDropdown()" -->
+    <select class="hidden-select" [name]="name" [formControl]="control">
+      <option
+        *ngFor="let option of dropdownOptions; let i = index; trackBy: identify"
+        [value]="option"
+        >{{ option.title }}</option
+      >
+    </select>
+    <!-- Placeholder text -->
+    <span class="placeholder-wrapper">
+      <img
+        class="item-icon"
+        *ngIf="
+          showIcons &&
+          selectedDropdownOptions &&
+          selectedDropdownOptions.length > 0 &&
+          selectedDropdownOptions[0] &&
+          selectedDropdownOptions[0].icon
+        "
+        [src]="selectedDropdownOptions[0].icon"
+      />
+      <span class="item-name">
+        <dsm-typography variant="body1" color="black">
+          {{
+            (getSelectedOptionsTitle() &&
+            getSelectedOptionsTitle().length &&
+            getSelectedOptionsTitle().length > 28
+              ? getSelectedOptionsTitle().substring(0, 28) + "..."
+              : getSelectedOptionsTitle()) ||
+              (selectedDropdownOptions && selectedDropdownOptions[0]?.title) ||
+              placeholder
+          }}
+        </dsm-typography>
+      </span>
+    </span>
+
+    <!-- DropArrow -->
+    <div class="icon">
+      <img
+        src="assets/icons/down-arrow.svg"
+        [ngClass]="{ 'up-arrow': openDropdown }"
+        *ngIf="!disabled"
+      />
+      <img
+        src="assets/icons/down-arrow-light.svg"
+        [ngClass]="{ 'up-arrow': openDropdown }"
+        *ngIf="disabled"
+      />
+    </div>
+  </div>
+  <dsm-dropdown-overlay [isMultiSelect]="multiple" #dropdown>
+    <div
+      class="dsm-dropdown-options"
+      [ngStyle]="{ width: dropdownWidth }"
+      [ngClass]="{ opened: openDropdown == true, withoutLabel: !label }"
+    >
+      <!-- Multi select actions -->
+      <div
+        *ngIf="multiple && (allowClearAll || allowSelectAll)"
+        class="multi-btns"
+      >
+        <span (click)="selectAll()" *ngIf="allowSelectAll">Select All</span>
+        <span (click)="clearAll()" *ngIf="allowClearAll">Clear All</span>
+      </div>
+
+      <!-- Options list -->
+      <ul *ngIf="dropdownOptions && dropdownOptions.length > 0">
+        <li
+          *ngFor="
+            let option of dropdownOptions;
+            let i = index;
+            trackBy: identify
+          "
+          (click)="selectOption(option)"
+          class="{{ isSelectedOption(option.id) ? 'selected' : '' }} {{
+            option.disabled ? 'disabled' : ''
+          }}"
+          [attr.data-index]="i"
+        >
+          <!-- Multiselect -->
+          <div *ngIf="multiple" class="dd-row">
+            <dsm-checkbox
+              [id]="option.id"
+              [name]="option.name ? option.name : option.id"
+              [text]="option.title"
+              [checked]="option.checked"
+              [disabled]="option.disabled"
+              [control]="getControl(option)"
+              (onChange)="multiSelect(option)"
+            ></dsm-checkbox>
+          </div>
+
+          <!-- Single select -->
+          <div *ngIf="!multiple" class="dd-row">
+            <img
+              *ngIf="showIcons"
+              class="icon"
+              [src]="option.icon"
+              [ngClass]="{ disable: option.disabled }"
+            />
+            <span class="option-name" *ngIf="option && option.title">
+              <dsm-typography
+                variant="body1"
+                [color]="option.disabled ? 'support' : 'black'"
+                [fontFamily]="
+                  control.value &&
+                  control.value.length > 0 &&
+                  control.value[0].id == option.id
+                    ? 'lato-bold'
+                    : 'lato-regular'
+                "
+              >
+                {{ option.title }}
+              </dsm-typography>
+            </span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </dsm-dropdown-overlay>
+</div>

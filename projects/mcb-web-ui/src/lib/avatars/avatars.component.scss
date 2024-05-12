@@ -1,0 +1,195 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+
+.stroke {
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #000000;
+  text-align: center;
+  position: relative;
+  overflow: inherit;
+
+  &.small {
+    height: 24px;
+    width: 24px;
+  }
+
+  &.medium {
+    height: 32px;
+    width: 32px;
+
+  }
+
+  &.large {
+    height: 64px;
+    width: 64px;
+  }
+}
+
+.image-container {
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #000000;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  &.small {
+    height: 24px;
+    width: 24px;
+  }
+
+  &.medium {
+    height: 32px;
+    width: 32px;
+
+  }
+
+  &.large {
+    height: 64px;
+    width: 64px;
+  }
+}
+
+.icon {
+  &.small {
+    position: absolute;
+    bottom: -7px;
+    left: 0px;
+  }
+
+  &.medium {
+    position: absolute;
+    bottom: -9px;
+    left: 0px;
+  }
+
+  &.large {
+    position: absolute;
+    bottom: -12px;
+    left: 0px;
+  }
+}
+
+.image {
+  &.small {
+    height: 24px;
+    width: 24px;
+  }
+
+  &.medium {
+    height: 32px;
+    width: 32px;
+  }
+
+  &.large {
+    height: 64px;
+    width: 64px;
+  }
+}
+
+.colour {
+
+  &.small {
+    height: 24px;
+    width: 24px;
+  }
+
+  &.medium {
+    height: 32px;
+    width: 32px;
+  }
+
+  &.large {
+    height: 64px;
+    width: 64px;
+  }
+}
+
+.initials {
+  &.small {
+    height: 24px;
+    width: 24px;
+    position: relative;
+  }
+
+  &.medium {
+    height: 32px;
+    width: 32px;
+    position: relative;
+  }
+
+  &.large {
+    height: 64px;
+    width: 64px;
+    position: relative;
+  }
+}
+
+.initial-bg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.small {
+    height: 24px;
+    width: 24px;
+  }
+
+  &.medium {
+    height: 32px;
+    width: 32px;
+  }
+
+  &.large {
+    height: 64px;
+    width: 64px;
+  }
+}
+
+.initials-text {
+  font-family: 'Lato-Regular';
+
+  &.small {
+    line-height: 16px;
+    font-size: 10px;
+    width: 24px;
+    display: block;
+  }
+
+  &.medium {
+    line-height: 32px;
+    font-size: 13px;
+  }
+
+  &.large {
+    line-height: 64px;
+    font-size: 28px;
+  }
+}
+
+
+.icon-box {
+  z-index: 999;
+  -webkit-box-shadow: inset 0px 0px 0px 1px rgb(0, 0, 0);
+  display: block;
+  background: none;
+  position: absolute;
+  border-radius: 50%;
+
+  &.small {
+    height: 24px;
+    width: 24px;
+  }
+
+  &.medium {
+    height: 32px;
+    width: 32px;
+  }
+
+  &.large {
+    height: 64px;
+    width: 64px;
+  }
+}

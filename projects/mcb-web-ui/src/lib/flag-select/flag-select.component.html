@@ -1,0 +1,71 @@
+<div class="flag-select-container " id="dropdown"
+  [ngStyle]="{'min-width': withInput ? 'auto': '336px', 'position': withInput ? 'inherit': 'relative', 'height':  withInput ? '38px': 'auto'}">
+
+  <!-- Dropdown label -->
+  <div *ngIf="label && label.length > 0" class="label-container">
+    <dsm-typography variant="body1" color="support">{{label}} </dsm-typography>
+    <span class="star" *ngIf="required"> *</span>
+    <span *ngIf="!required" class="optional">(Optional)</span>
+  </div>
+
+
+  <!-- Dropdown Container starts -->
+  <div id="select">
+    <div
+      [ngClass]="{'disabled': disabled, 'readonly': readOnly, 'select-with-input': withInput && !columnFixed, 'select-container': !withInput, 'fixed-column': withInput && columnFixed}"
+      tabindex="1" (click)="handleDropdown()">
+      <div class="selected-option">
+        <!-- [ngStyle]="{'width' : withInput ? 'auto' : '100%', 'min-width': (withInput && showCodes) ? '100px': '80px'}" -->
+
+
+        <!-- Placeholder text -->
+        <span class="placeholder-wrapper">
+          <img class="item-icon" *ngIf="variant == 'flag' && selectedDropdownOption && selectedDropdownOption.icon"
+            [src]="selectedDropdownOption.icon" />
+          <span class="codes" *ngIf="variant != 'flag' && showCodes && selectedDropdownOption && selectedDropdownOption.code">
+            {{selectedDropdownOption && selectedDropdownOption?.code ? selectedDropdownOption.code : ''}}
+          </span>
+          <span class="item-name" *ngIf="variant != 'currency' && variant != 'phone'">
+            {{getSelectedOptionsTitle()}}
+          </span>
+        </span>
+
+        <!-- DropArrow -->
+        <div class="icon" *ngIf="!columnFixed">
+          <img src="assets/icons/down-arrow.svg" [ngClass]="{'up-arrow': showOptionList}" />
+        </div>
+      </div>
+
+    </div>
+
+    <div class="options" tabindex="2" [ngClass]="{'opened': showOptionList == true, 'input-options': withInput == true}">
+
+      <!-- Options list -->
+      <ul *ngIf="dropdownValues && dropdownValues.length > 0">
+        <li *ngFor="let option of dropdownValues; let i = index" 
+          class="{{isSelectedOption(option.id) ? 'selected': ''}} {{option.disabled ? 'disabled':''}}"
+          [attr.data-index]="i">
+
+          <!-- Single select -->
+          <div class="dd-row">
+            <img *ngIf="variant == 'flag'" class="icon" [src]="option.icon" [ngClass]="{ 'disable' : option.disabled }" />
+            <span class="codes" [ngClass]="{'active': control.value && control.value.id == option.id}"
+              *ngIf="showCodes && option.code" (click)="selectOption(option)">
+              {{option.code}}
+            </span>
+            <span class="option-name" [ngClass]="{'active': control.value && control.value.id == option.id}"
+              *ngIf="option.title && variant != 'currency' && variant != 'phone'" (click)="selectOption(option)">
+              {{option.title}}
+            </span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+
+  <span *ngIf="errorMessage && errorMessage.length != 0 && !withInput"
+    class="message">
+    <span class="error" *ngFor="let error of errorMessage">{{error}}</span>
+  </span>
+</div>

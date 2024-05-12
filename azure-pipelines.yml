@@ -1,0 +1,38 @@
+
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- script: echo Hello, world!
+  displayName: 'Run a one-line script'
+
+- script: |
+    echo Add other tasks to build, test, and deploy your project.
+    echo See https://aka.ms/yaml
+  displayName: 'Run a multi-line script'
+
+# Starter pipeline
+- task: Npm@1
+  inputs:
+    command: 'install'
+    workingDir: '.'
+- task: Npm@1
+  inputs:
+    command: 'custom'
+    workingDir: '.'
+    customCommand: 'run build-lib'
+
+
+- task: Npm@1
+  inputs:
+    command: 'publish'
+    workingDir: 'dist/mcb-web-ui'
+    publishRegistry: 'useFeed'
+    publishFeed: 'ee1da222-52e3-4757-a184-d87171a5d56b/5e5b36c5-67ec-455e-a4db-d92207474502'

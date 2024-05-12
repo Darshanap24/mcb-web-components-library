@@ -1,0 +1,134 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+$primary: #dc143d;
+$primaryHover: #e65a77;
+$primaryActive: #780A21;
+$secondary: #2e3031;
+$secondaryHover: #6D6E6F;
+$secondaryActive: #191A1A;
+$link: #1971c2;
+$linkHover: #5E9BD4;
+$linkActive: #0d3e6a;
+
+.dsm-btn {
+  background-color: #ffffff;
+  border: 0;
+  outline: none;
+  border-radius: 4px;
+  font-family: inherit;
+  -webkit-font-smoothing: antialiased;
+  cursor: pointer;
+  min-width: 88px;
+  width: max-content;
+  font-family: 'lato-regular';
+
+  &.small {
+    padding: 6px 22.5px;
+    height: 32px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &.medium {
+    padding: 8px 19.5px;
+    height: 40px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  &.large {
+    padding: 12px 16px;
+    height: 48px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  &.confirm {
+    background-color: $primary;
+    color: #ffffff;
+
+    &:hover {
+      background-color: $primaryHover;
+    }
+
+    &:active {
+      background-color: $primaryActive;
+    }
+  }
+
+  &.primary {
+    background-color: $secondary;
+    color: #ffffff;
+
+    &:hover {
+      background-color: $secondaryHover;
+    }
+
+    &:active {
+      background-color: $secondaryActive;
+    }
+  }
+
+  &.disabled,
+  &.disabled:hover,
+  &.disabled:active {
+    color: #7a7a7a !important;
+    background-color: #e7e7e7 !important;
+    pointer-events: none !important;
+    border: 0 !important;
+  }
+
+  &.full-width {
+    width: 100%;
+  }
+}
+
+.secondary {
+  color: $secondary;
+  border: 1px solid $secondary;
+  background-color: transparent !important;
+
+
+  &:hover {
+    color: $secondaryHover !important;
+    border-color: $secondaryHover !important;
+    background-color: transparent !important;
+  }
+
+  &:active {
+    color: $secondaryActive !important;
+    border-color: $secondaryActive !important;
+    background-color: transparent !important;
+  }
+}
+
+.dsm-btn-link {
+  cursor: pointer;
+  font-family: inherit;
+  background-color: transparent !important;
+
+  &:hover,
+  &:active {
+    border: 0;
+    background-color: transparent !important;
+  }
+
+  a {
+    font-family: 'lato-regular';
+    color: $link;
+    text-decoration: none;
+  }
+
+  &:hover {
+    a {
+      color: $linkHover;
+    }
+  }
+
+  &:active {
+    a {
+      color: $linkActive;
+    }
+  }
+}

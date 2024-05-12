@@ -1,0 +1,41 @@
+<div class="table-container">
+  <table
+    class="table table-borderless m-0"
+    aria-describedby="Accounts List Table"
+  >
+    <thead>
+      <tr>
+        <th *ngFor="let tableHeader of tableHeaderList">
+          <dsm-typography variant="body1" color="support">{{
+            tableHeader
+          }}</dsm-typography>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let tableRow of tableRowList" class="table-row">
+        <td
+          *ngFor="
+            let tableColumn of tableVisibleColumnKeysList;
+            index as indexOfElement
+          "
+          [attr.data-label]="tableHeaderList[indexOfElement]"
+        >
+          <dsm-typography variant="body1">{{
+            tableRow[tableColumn] || "-"
+          }}</dsm-typography>
+        </td>
+        <td>
+          <button title="action" (click)="tableActionButton.emit(tableRow)">
+            <b>...</b>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+    <ng-container *ngIf="!tableRowList.length">
+      <div class="no-data-table-container text-center">
+        <p class="no-data-table-text">No data</p>
+      </div>
+    </ng-container>
+  </table>
+</div>

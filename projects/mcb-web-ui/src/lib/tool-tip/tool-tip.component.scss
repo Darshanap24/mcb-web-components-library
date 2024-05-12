@@ -1,0 +1,82 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+.tool-tip-container {
+  min-height: 29px;
+  min-width: 58px;
+  width: max-content;
+  max-width: 140px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: 151px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background-color: #000000;
+  box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.3);
+  position: relative;
+
+  .tool-tip-body {
+    position: relative;
+    -webkit-text-size-adjust: 100%;
+    padding: 4px 10px 4px 10px;
+
+    &.left::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: #000000;
+      position: absolute;
+      left: 0px;
+      top: 50%;
+      border-radius: 100px 0px 10px 10px;
+      transform: translate(-50%, -50%) rotate(135deg)
+    }
+
+    &.right::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: #000000;
+      position: absolute;
+      top: 50%;
+      border-radius: 100px 0px 10px 10px;
+      transform: translate(-50%, -50%) rotate(315deg);
+      right: -10px;
+    }
+
+    &.top::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: #000000;
+      position: absolute;
+      top: 0px;
+      left: 50%;
+      border-radius: 100px 0px 10px 10px;
+      transform: translate(-50%, -50%) rotate(225deg);
+    }
+
+    &.bottom::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: #000000;
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+  }
+
+  &.show {
+    transition: all 0.2s ease-in-out;
+    opacity: 1;
+  }
+
+  &.hide {
+    transition: all 0.2s ease-in-out;
+    opacity: 0;
+  }
+}

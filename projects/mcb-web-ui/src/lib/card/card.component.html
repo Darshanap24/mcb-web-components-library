@@ -1,0 +1,7 @@
+<ng-template #contentTpl>
+  <ng-content></ng-content>
+</ng-template>
+
+<div class="card-container {{type}}">
+  <ng-container *ngTemplateOutlet="contentTpl"></ng-container>
+</div>

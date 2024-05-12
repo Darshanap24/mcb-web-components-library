@@ -1,0 +1,128 @@
+@import "../../../assets/scss/main.scss";
+
+.single-column-container {
+  grid-column: span 12;
+  position: relative;
+
+  // @media screen and (max-device-width: $tablet-max-width) {
+  //   grid-column: span 8;
+  // }
+
+  // @media screen and (max-device-width: $mobile-max-width) {
+  //   grid-column: span 4;
+  // }
+
+  .section-header {
+    margin-top: 64px;
+
+    .title-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .back-btn-section {
+      display: flex;
+      align-items: self-start;
+
+      ::ng-deep .dsm-btn.small {
+        padding: 0 8px;
+      }
+
+      ::ng-deep .dsm-btn {
+        min-width: auto;
+        width: auto;
+      }
+
+      .back-handler {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        ::ng-deep .dsm-btn {
+          padding: 0;
+        }
+      }
+    }
+  }
+
+  .section-content {
+    // grid-column: 5/9;
+    // @media screen and (max-device-width: $tablet-max-width) {
+    //   // grid-column: 3/7;
+    // }
+
+    // @media screen and (max-device-width: $mobile-max-width) {
+    //   grid-column: span 4;
+    // }
+
+    .content-cover-img {
+      width: 100%;
+      margin: 32px 0;
+
+      @media screen and (max-device-width: $mobile-max-width) {
+        display: none;
+      }
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 32px;
+
+      //   laptop
+      @media screen and (min-width: $laptop-min-width) and (max-width: $laptop-max-width) {
+        margin-top: 24px;
+        gap: 24px;
+      }
+
+      //   tablet
+      @media screen and (min-width: $tablet-min-width) and (max-width: $tablet-max-width) {
+        margin-top: 24px;
+        gap: 16px;
+      }
+
+      // mobile
+      @media screen and (max-width: $mobile-max-width) {
+        margin-top: 24px;
+        gap: 16px;
+        flex-direction: column;
+      }
+    }
+
+    .single-action {
+      margin-top: 32px;
+    }
+  }
+}
+
+.layout-wrapper {
+  // height:100vh;
+  width: 100%;
+  box-sizing: border-box;
+
+  .header-wrapper {
+    position: sticky;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    // overflow: hidden;
+    z-index: 99;
+  }
+
+  .layout-body {
+    display: block;
+    min-height: calc(100vh - 104px);
+    margin-bottom: 32px;
+  }
+
+  .footer-wrapper {
+    // position: fixed;
+    bottom: 0px;
+    /* height: 200px; */
+    left: 0px;
+    right: 0px;
+    overflow: hidden;
+  }
+}

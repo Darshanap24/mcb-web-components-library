@@ -1,0 +1,24 @@
+<div class="input-container">
+  <div *ngIf="label.length > 0" class="label-container">
+    <dsm-typography variant="body1" color="support">{{label}} </dsm-typography>
+    <span class="star" *ngIf="required"> *</span>
+    <img *ngIf="showInfoIcon" src="assets/icons/info.svg" />
+    <span *ngIf="!required" class="optional">(Optional)</span>
+  </div>
+
+  <textarea name="text-area-input" placeholder="{{ placeholder }}" [formControl]="control"
+    (change)="handleTextChange($event)" (keyup)="handleTextKeyUp($event)" (keydown)="handleTextKeyDown($event)"
+    (focus)="handleTextFocus($event)" (blur)="handleTextBlur($event)" (input)="handleOnInput($event)" [readonly]="readOnly" [rows]="rows"
+    [maxlength]="maxlength" [minlength]="minlength" [pattern]="pattern" class="input {{className}}"
+    [attr.disabled]="disabled ? '' : null" autocomplete="off"
+    [ngClass]="{'invalid': control && control.invalid && control.touched}">
+    </textarea>
+
+  <span *ngIf="helpText.length > 0 && errorMessage.length == 0" class="message">{{helpText}}
+  </span>
+  <span *ngIf="control && control.invalid && control.touched && errorMessage && errorMessage.length > 0"
+    class="message">
+    <span class="error" *ngFor="let error of errorMessage">{{error}}</span>
+  </span>
+
+</div>

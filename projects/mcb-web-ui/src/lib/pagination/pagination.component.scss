@@ -1,0 +1,69 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+.pagination-container {
+  min-width: 215px;
+  display: flex;
+  // justify-content: space-around;
+  min-height: 30px;
+  column-gap: 16px;
+  align-items: center;
+
+  span,
+  img {
+    cursor: pointer;
+    height: 24px;
+    width: 24px;
+    line-height: 24px;
+    text-align: center;
+    font-size: 14px;
+    font-family: "lato-bold", "arial", sans-serif, ;
+
+    &.selected {
+      color: #ffffff;
+      background-color: #000000;
+      border-radius: 4px;
+    }
+
+    &.disabled {
+      cursor: default;
+      opacity: 0.2;
+    }
+
+
+  }
+
+  span {
+    &:hover {
+      color: #ffffff;
+      background-color: #56585A;
+      border-radius: 4px;
+    }
+  }
+
+  .invert {
+    transform: rotate(180deg);
+  }
+}
+
+.dot-pagination-container {
+  min-width: 215px;
+  display: flex;
+  // justify-content: space-around;
+  column-gap: 16px;
+  min-height: 30px;
+  align-items: center;
+
+  span {
+    box-sizing: border-box;
+    height: 8px;
+    width: 8px;
+    border: 1px solid #000000;
+    border-radius: 50%;
+    cursor: pointer;
+
+    &.selected {
+      background-color: #000000;
+    }
+  }
+}

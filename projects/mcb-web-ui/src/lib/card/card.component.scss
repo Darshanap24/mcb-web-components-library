@@ -1,0 +1,19 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+.card-container {
+  // min-height: 180px;
+  height: auto;
+  // min-width: 320px;
+  width: 100%;
+  display: block;
+  background-color: #FFFFFF;
+
+  &.default {
+    box-shadow: 0 0 8px 0 #DFDFDF;
+  }
+
+  &.header {
+    box-shadow: 0 0 16px 0 #DFDFDF;
+  }
+}

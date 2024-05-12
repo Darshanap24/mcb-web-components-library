@@ -1,0 +1,72 @@
+<div class="card-details-container">
+  <dsm-card>
+    <div class="card-body">
+      <div class="card-header">
+        <dsm-typography variant="h3" color="black"
+          >Credit Card Details</dsm-typography
+        >
+      </div>
+      <dsm-divider state="horizontal" color="light"></dsm-divider>
+      <div class="content">
+        <form>
+          <div class="form-field">
+            <dsm-input
+              label="Card Holder Name"
+              placeholder="Enter name here"
+              [showInfoIcon]="false"
+              [control]="formControl"
+              position="end"
+            >
+            </dsm-input>
+          </div>
+
+          <div class="form-field">
+            <dsm-input
+              label="Card number"
+              placeholder="xxxx xxxx xxxx xxxx"
+              [showInfoIcon]="false"
+              [control]="formControl"
+              position="end"
+            >
+            </dsm-input>
+          </div>
+
+          <div class="grid-wrapper">
+            <dsm-grid columnSize="1" [noMargin]="true">
+              <div class="grid-tile col-md-6 col-sm-4 col-xs-2">
+                <div class="form-field col-span">
+                  <dsm-input
+                    label="Expiry date"
+                    placeholder="MM/YY"
+                    [showInfoIcon]="false"
+                    [control]="formControl"
+                    position="end"
+                  >
+                  </dsm-input>
+                </div>
+              </div>
+              <div class="grid-tile col-md-6 col-sm-4 col-xs-2">
+                <div class="form-field col-span">
+                  <dsm-input
+                    label="CVV"
+                    placeholder="Enter CVV"
+                    [showInfoIcon]="false"
+                    [control]="formControl"
+                    position="end"
+                  >
+                  </dsm-input>
+                </div>
+              </div>
+            </dsm-grid>
+          </div>
+
+          <div class="card-footer">
+            <dsm-button color="primary" size="medium" [fullWidth]="true"
+              >Make Payment</dsm-button
+            >
+          </div>
+        </form>
+      </div>
+    </div>
+  </dsm-card>
+</div>

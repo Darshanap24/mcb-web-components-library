@@ -1,0 +1,62 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "cli": {
+    "analytics": false
+  },
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "mcb-web-ui": {
+      "projectType": "library",
+      "root": "projects/mcb-web-ui",
+      "sourceRoot": "projects/mcb-web-ui/src",
+      "prefix": "dsm",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/mcb-web-ui/ng-package.json",
+            "tsConfig": "projects/mcb-web-ui/tsconfig.lib.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/mcb-web-ui/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/mcb-web-ui/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/mcb-web-ui/src/test.ts",
+            "tsConfig": "projects/mcb-web-ui/tsconfig.spec.json",
+            "karmaConfig": "projects/mcb-web-ui/karma.conf.js"
+          }
+        }
+      }
+    },
+    "storybook": {
+      "projectType": "application",
+      "root": "projects/mcb-web-ui",
+      "sourceRoot": "projects/mcb-web-ui/src",
+      "architect": {
+        "build": {
+          "options": {
+            "tsConfig": "tsconfig.json",
+            "styles": ["projects/mcb-web-ui/styles.scss"],
+            "scripts": []
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "mcb-web-ui"
+}

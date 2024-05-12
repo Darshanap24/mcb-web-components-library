@@ -1,0 +1,10 @@
+<div class="toast-container {{status}} {{position}}" [ngClass]="showToast === true ? 'show' : 'hide'">
+  <div class="d-flex">
+    <img class="toast-icon" [src]="iconUrl" *ngIf="showIcon" />
+    <div class="toast-message">
+      <dsm-typography variant="smallText" [color]="status != 'warning' ? 'white' : 'black'" fontWeight="bold">
+        {{message}}
+      </dsm-typography>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<footer class="dsm-footer {{ variant }}" id="footer">
+  <div class="fc-container {{ variant }}">
+    <nav *ngIf="variant !== 'copyrights' && variant != 'contact-details'">
+      <ul>
+        <li class="list-item" *ngFor="let item of default_links; let i = index">
+          <a href="#" class="link">
+            {{ item.name }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div *ngIf="variant === 'contact-details'" class="contact-details">
+      <dsm-grid [noMargin]="true" columnSize="3">
+        <section class="grid-tile col-md-3 col-sm-2 col-xs-4">
+          <div class="contact-links-section">
+            <div class="f-row">
+              <span class="label">
+                Call us
+              </span>
+              <a class="contact-link" href="tel:{{ telephone }}">
+                {{ telephone }}
+              </a>
+            </div>
+            <div class="f-row">
+              <span class="label">
+                Write to us
+              </span>
+              <a class="contact-link" href="mailto:{{ mailTo }}">
+                {{ mailTo }}
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="grid-tile col-md-3 col-sm-2 col-xs-4 let-us-help">
+          <span class="label">
+            Let us help you
+          </span>
+          <nav>
+            <ul class="f-row">
+              <li class="list-item" *ngFor="let item of default_links">
+                <a href="#">
+                  {{ item.name }}
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </section>
+        <section class="grid-tile col-md-3 col-sm-2 col-xs-4 connect-us-help">
+          <span class="label">
+            Connect with us
+          </span>
+          <nav>
+            <ul class="f-row">
+              <li class="list-item" *ngFor="let item of socialMediaLinks">
+                <a href="{{ item.link }}">
+                  {{ item.label }}
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </section>
+      </dsm-grid>
+    </div>
+
+    <section class="copyright-logo-section">
+      <div *ngIf="variant !== 'copyrights'" class="logo-section">
+        <img class="logo" src="assets/logo_title.svg" />
+      </div>
+      <div class="copyright-section">
+        <div class="copyright-by">
+          <span
+            [ngClass]="
+              variant !== 'copyrights'
+                ? 'copyright-white-text'
+                : 'copyright-text'
+            "
+            >© 2022 MCB - The Mauritius Commercial Bank Ltd</span
+          >
+        </div>
+      </div>
+    </section>
+  </div>
+</footer>

@@ -1,0 +1,129 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+$btnSize: 24px;
+
+.radio-button-group {
+  display: flex;
+  gap: 20px;
+  
+  &.flex-vertical {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  label {
+    -webkit-font-smoothing: antialiased;
+    cursor: pointer;
+  
+    &:first-child {
+      margin-left: 0;
+    }
+  
+    &.disabled {
+      pointer-events: none;
+      cursor: not-allowed;
+  
+      input[type="radio"] {
+        +span {
+          color: #7a7a7a;
+  
+          &::before {
+            background-color: #f1f1f1;
+            border: 0;
+          }
+        }
+  
+        +span {
+          &:focus {
+            &::before {
+              background-color: #f1f1f1;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  input[type="radio"] {
+  
+    &:checked,
+    &:not(:checked) {
+      position: absolute;
+      left: -999px;
+    }
+  
+    +span {
+      display: inline-block;
+      font-size: 14px;
+      min-height: $btnSize;
+      line-height: $btnSize;
+    }
+  }
+  
+  [type="radio"]:checked+span,
+  [type="radio"]:not(:checked)+span {
+    position: relative;
+    padding-left: $btnSize + 8px;
+  
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: $btnSize;
+      height: $btnSize;
+      border: 1px solid #7a7a7a;
+      border-radius: 100%;
+      background: #fff;
+      box-sizing: border-box;
+    }
+  }
+  
+  [type="radio"]:checked+span,
+  [type="radio"]:not(:checked)+span {
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: $btnSize;
+      height: $btnSize;
+      border-radius: 100%;
+      background: #ffffff;
+      box-sizing: border-box;
+      transition: all 0.2s ease;
+      transform: scale(0);
+    }
+  }
+  
+  [type="radio"]:checked+span {
+    &::before {
+      background-color: #000000;
+      border: none;
+    }
+  
+    &::after {
+      background-color: #ffffff;
+      transform: scale(0.4);
+    }
+  }
+  
+  [type="radio"]+span {
+    &.before {
+      border: 1px solid #7a7a7a;
+    }
+  }
+  
+  [type="radio"]:not(checked)+span:hover {
+    &::before {
+      border: 1px solid #a3a3a3;
+    }
+  }
+  
+  [type="radio"]:checked+span:hover {
+    &::before {
+      border-color: #000000;
+    }
+  }
+}

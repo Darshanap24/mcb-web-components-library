@@ -1,0 +1,109 @@
+<header>
+  <dsm-card type="header">
+    <div class="header-container">
+      <button
+        *ngIf="items && items.length > 0"
+        class="hamburger-btn"
+        (click)="toggleSideMenu()"
+        [ngClass]="{ active: toggleMenu }"
+      >
+        <img
+          class="h-icon hamburger"
+          src="assets/icons/hamburger_menu.svg"
+          *ngIf="!toggleMenu"
+        />
+        <img
+          class="h-icon hamburger"
+          src="assets/icons/close_outlined.svg"
+          *ngIf="toggleMenu"
+        />
+      </button>
+      <div
+        class="app-logo-section-wo-nav"
+        [ngClass]="{
+          'hide-app-logo': showSearchInput,
+          'app-logo-section': items && items.length > 0
+        }"
+      >
+        <img class="logo" [src]="logo" />
+        <dsm-typography
+          variant="body1"
+          fontFamily="lato-bold"
+          display="block"
+          class="app-name"
+          >{{ appName }}</dsm-typography
+        >
+      </div>
+
+      <div class="middle-container">
+        <nav
+          class="menu"
+          [ngClass]="{ 'hide-menu': showSearchInput, 'open-menu': toggleMenu }"
+        >
+          <ul *ngIf="items && items.length > 0">
+            <li
+              *ngFor="let item of items; let i = index"
+              (click)="handleNavClick(item)"
+              (mouseover)="handleMouseOverNav(item)"
+              (mouseout)="handleMouseOutNav(item)"
+              [ngClass]="{ active: item.active }"
+            >
+              <a href="javascript:void(0);">{{ item.title }}</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div
+          class="search-input-container"
+          [ngClass]="{ active: showSearchInput }"
+        >
+          <img class="h-icon search" src="assets/icons/search.svg" />
+          <input type="text" placeholder="Search" #search />
+          <button class="search-btn" (click)="toggleSearch()">
+            <img class="h-icon search" src="assets/icons/close_faded.svg" />
+          </button>
+        </div>
+
+        <button
+          *ngIf="showSearch"
+          class="search-btn"
+          [ngClass]="{ 'hide-search': showSearchInput }"
+          (click)="toggleSearch()"
+        >
+          <img class="h-icon search" src="assets/icons/search.svg" />
+        </button>
+      </div>
+
+      <div class="user-open-state" *ngIf="showUserMenu && showUserMenu == true">
+        <ng-container>
+          <div class="user-icon-holder">
+            <div class="user">
+              <dsm-avatars
+                size="medium"
+                [variant]="
+                  !user.image || user.image == '' ? 'initials' : 'image'
+                "
+                [imageUrls]="user.image"
+                [first_name]="first_name"
+                [last_name]="last_name"
+              >
+              </dsm-avatars>
+            </div>
+            <div class="badge" *ngIf="showBadge">
+              <dsm-badge text="8" color="danger"></dsm-badge>
+            </div>
+          </div>
+          <div class="user-details">
+            <div class="user-info">
+              <span class="name">{{ user.name }}</span>
+              <span class="designation" *ngIf="showPosition">{{
+                user.designation
+              }}</span>
+            </div>
+            <img class="h-icon down-arrow" src="assets/icons/down-arrow.svg" />
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </dsm-card>
+</header>

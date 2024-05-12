@@ -1,0 +1,26 @@
+<div class="dsm-layout">
+  <div class="header-wrapper">
+    <dsm-header
+      [appName]="settings.applicationName"
+      [logo]="settings.logo"
+      [user]="settings.user"
+      identifier="id"
+      [navigation]="settings.navigation"
+      [showUserMenu]="settings.showUserMenu"
+      (onClick)="getActiveMenu($event)"
+    >
+    </dsm-header>
+  </div>
+
+  <div class="app-body">
+    <dsm-grid columnSize="1">
+      <div class="grid-tile col-md-12 col-sm-8 col-xs-4">
+        <ng-content></ng-content>
+      </div>
+    </dsm-grid>
+  </div>
+
+  <div class="footer-wrapper">
+    <dsm-footer variant="copyrights"></dsm-footer>
+  </div>
+</div>

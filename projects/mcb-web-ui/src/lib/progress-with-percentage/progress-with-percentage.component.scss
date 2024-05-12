@@ -1,0 +1,47 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+.horizontal-bar-with-percent {
+  height: 16px;
+  border-radius: 8px;
+  background-color: #E7E7E7;
+
+  .static {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 45px;
+    transition: 1s ease-in-out width;
+
+    span {
+      width: 26px;
+      display: inline-block;
+      font-family: 'lato-regular';
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0;
+      line-height: 16px;
+    }
+  }
+
+  .buffer {
+    height: 16px;
+    background-color: #0B875D;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    transition: 1s ease-in-out width;
+
+    span {
+      width: 30px;
+      display: inline-block;
+      color: #FFFFFF;
+      font-family: 'lato-regular';
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0;
+      line-height: 16px;
+      padding-right: 8px;
+    }
+  }
+}

@@ -1,0 +1,417 @@
+@import "../../../../../dsm-token/dsm-styles.scss";
+@import "../../../assets/scss/main.scss";
+
+.header-container {
+  box-sizing: border-box;
+  display: flex;
+  // padding-right: 20px;
+  font-family: "lato-regular";
+  height: 72px;
+  border-bottom: 1px solid #e7e7e7;
+
+  .h-icon {
+    width: 100%;
+    width: 24px;
+    cursor: pointer;
+  }
+
+  .app-logo-section,
+  .app-logo-section-wo-nav {
+    display: flex;
+    align-items: center;
+
+    @media screen and (min-width: $desktop-min-width) {
+      padding: 0 32px;
+      &.app-logo-section {
+        border-right: 1px solid #e7e7e7;
+      }
+    }
+
+    @media screen and (max-width: $laptop-max-width) {
+      padding-left: 24px;
+      &.hide-app-logo {
+        display: none;
+      }
+    }
+
+    @media screen and (max-width: $xs-max-width) {
+      padding-left: 0;
+    }
+
+    .logo {
+      height: 40px;
+
+      @media screen and (max-width: $xs-max-width) {
+        height: 32px;
+        padding-left: 16px;
+      }
+    }
+
+    .app-name {
+      margin-left: 16px;
+
+      @media screen and (max-width: $xs-max-width) {
+        margin-left: 8px;
+
+        ::ng-deep .typography {
+          font-size: 14px;
+          line-height: 20px;
+        }
+      }
+    }
+  }
+
+  .middle-container {
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+    padding-right: 32px;
+    align-items: center;
+    // border-right: 1px solid #efefef;
+
+    @media screen and (max-width: $laptop-max-width) {
+      justify-content: flex-end;
+      padding-right: 24px;
+    }
+
+    @media screen and (max-width: $xs-max-width) {
+      padding-right: 0px;
+      // border: none;
+    }
+
+    .menu {
+      padding: 0 16px;
+
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        height: 100%;
+
+        @media screen and (max-width: $laptop-max-width) {
+          display: block;
+          padding: 24px;
+        }
+
+        li {
+          padding: 8px 16px;
+          font-size: 16px;
+          letter-spacing: 0;
+          font-family: "lato-regular";
+          line-height: 24px;
+          cursor: pointer;
+
+          &:last-child {
+            margin-right: 0;
+          }
+
+          a {
+            color: #2e3031;
+            text-decoration: none;
+          }
+
+          &.active {
+            pointer-events: none;
+            cursor: default;
+            a {
+              color: #dc143d;
+            }
+          }
+
+          &:hover {
+            border-radius: 4px;
+            background-color: #f1f1f1;
+            transition: ease-in-out 0.4s;
+          }
+        }
+      }
+
+      @media screen and (max-width: $laptop-max-width) {
+        display: none;
+
+        &.open-menu {
+          display: block;
+          position: fixed;
+          top: 64px;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background-color: #ffffff;
+          width: 288px;
+          border-right: 1px solid #e7e7e7;
+          box-shadow: 0 4px 8px 0 rgb(0 0 0 / 10%);
+          box-sizing: border-box;
+          padding: 0;
+        }
+      }
+
+      @media screen and (max-width: $tablet-max-width) {
+        &.open-menu {
+          top: 64px;
+          // padding: 0 24px;
+
+          ul {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 16px;
+          }
+        }
+      }
+
+      @media screen and (max-width: $xs-max-width) {
+        &.open-menu {
+          display: block;
+          width: 100%;
+          max-width: initial;
+          top: 56px;
+        }
+      }
+    }
+
+    .search-btn {
+      background-color: transparent;
+      border: none;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      height: 40px;
+      cursor: pointer;
+      // width: 24px;
+    }
+
+    .search-btn:hover {
+      border-radius: 4px;
+      background-color: #f1f1f1;
+      transition: ease-in-out 0.4s;
+    }
+
+    .hide-menu {
+      display: none;
+    }
+
+    .hide-search {
+      display: none;
+    }
+
+    .search-input-container {
+      display: none;
+    }
+
+    .search-input-container.active {
+      display: flex;
+      padding: 14px 0px 14px 32px;
+      justify-content: space-between;
+      flex: 1;
+      align-items: center;
+      box-sizing: border-box;
+
+      @media screen and (max-width: $tablet-max-width) {
+        padding-left: 24px;
+      }
+
+      @media screen and (max-width: $xs-max-width) {
+        padding-left: 16px;
+      }
+
+      input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        padding: 0 8px;
+        height: 24px;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0;
+        font-family: "lato-regular";
+        @media screen and (max-width: $xs-max-width) {
+          width: 50px;
+        }
+      }
+
+      input::placeholder {
+        color: #a3a3a3;
+      }
+    }
+  }
+
+  .hamburger-btn {
+    background-color: transparent;
+    padding: 0;
+    border: none;
+    outline: none;
+    min-width: 56px;
+
+    &.active {
+      background: #f9f9f9;
+    }
+
+    .hamburger {
+      @media screen and (max-width: $laptop-max-width) {
+        display: block;
+        padding: 20px;
+      }
+
+      @media screen and (max-width: $xs-max-width) {
+        display: block;
+        padding: 16px;
+      }
+    }
+
+    @media screen and (min-width: $desktop-min-width) {
+      display: none;
+    }
+
+    @media screen and (max-width: $laptop-max-width) {
+      border-right: 1px solid #efefef;
+    }
+  }
+
+  .user-open-state {
+    display: flex;
+    align-items: center;
+    padding: 14px 32px 14px 32px;
+    border-left: 1px solid #efefef;
+    width: 337px;
+    box-sizing: border-box;
+
+    &:hover {
+      cursor: pointer;
+      background: #f9f9f9;
+    }
+
+    @media screen and (max-width: $laptop-max-width) {
+      padding: 12px 24px 12px 24px;
+      width: auto;
+    }
+
+    @media screen and (max-width: $xs-max-width) {
+      border: none;
+      padding: 12px 16px 12px 16px;
+      width: auto;
+
+      &:hover {
+        background: none;
+      }
+    }
+
+    .user-icon-holder {
+      position: relative;
+
+      .user {
+        position: relative;
+        z-index: 0;
+      }
+    }
+
+    .user-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex: 1;
+
+      @media screen and (max-width: $xs-max-width) {
+        display: none;
+      }
+
+      .user-info {
+        display: flex;
+        flex-direction: column;
+        margin-left: 16px;
+        margin-right: 16px;
+
+        @media screen and (max-width: $laptop-max-width) {
+          width: 136px;
+        }
+
+        .name {
+          color: #000000;
+          font-size: 14px;
+          letter-spacing: 0;
+          line-height: 20px;
+          font-family: "lato-bold";
+        }
+
+        .designation {
+          color: #55585a;
+          font-family: "lato-regular";
+          font-size: 14px;
+          letter-spacing: 0;
+          line-height: 20px;
+        }
+      }
+    }
+  }
+
+  .badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #000000;
+    color: #ffffff;
+    font-size: 9px;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    z-index: 1;
+  }
+
+  .more {
+    margin-right: 20px;
+  }
+
+  .icons-container {
+    display: none;
+
+    .icon-holder {
+      margin-left: 24px;
+      position: relative;
+
+      &:first-child {
+        margin-left: 0;
+      }
+    }
+  }
+
+  .separator {
+    min-width: 1px;
+    height: 24px;
+    background-color: #dfdfdf;
+    margin: 0 8px;
+  }
+
+  .ml-2 {
+    margin-left: 16px;
+  }
+
+  @media screen and (min-width: $tablet-max-width) {
+    // padding-right: 16px;
+
+    .more {
+      display: none;
+    }
+
+    .user-details,
+    .icons-container {
+      display: flex;
+    }
+  }
+
+  @media screen and (max-width: $laptop-max-width) {
+    height: 64px;
+  }
+
+  @media screen and (max-width: $xs-max-width) {
+    height: 56px;
+  }
+
+  // @media screen and (min-width: $desktop-min-width) {
+  //   padding: 0px 32px;
+  // }
+}

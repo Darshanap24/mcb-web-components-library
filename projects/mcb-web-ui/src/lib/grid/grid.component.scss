@@ -1,0 +1,255 @@
+@import "../../../assets/scss/main.scss";
+
+$columnSize: var(--col-size);
+
+.container {
+  .grid {
+    display: grid;
+    box-sizing: border-box;
+  }
+
+  &.no-margin {
+    margin: 0;
+    width: auto !important;
+    max-width: inherit !important;
+  }
+
+  ::ng-deep .tile {
+    background-color: palevioletred;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+  }
+
+  ::ng-deep .col-md-0 {
+    display: none;
+  }
+  ::ng-deep .col-md-1 {
+    grid-column: span 1;
+  }
+  ::ng-deep .col-md-2 {
+    grid-column: span 2;
+  }
+  ::ng-deep .col-md-3 {
+    grid-column: span 3;
+  }
+  ::ng-deep .col-md-4 {
+    grid-column: span 4;
+  }
+  ::ng-deep .col-md-5 {
+    grid-column: span 5;
+  }
+  ::ng-deep .col-md-6 {
+    grid-column: span 6;
+  }
+  ::ng-deep .col-md-7 {
+    grid-column: span 7;
+  }
+  ::ng-deep .col-md-8 {
+    grid-column: span 8;
+  }
+  ::ng-deep .col-md-9 {
+    grid-column: span 9;
+  }
+  ::ng-deep .col-md-10 {
+    grid-column: span 10;
+  }
+  ::ng-deep .col-md-11 {
+    grid-column: span 11;
+  }
+  ::ng-deep .col-md-12 {
+    grid-column: span 12;
+  }
+
+  // ********************************** Mobile Device ***********************************
+
+  @media screen and (max-width: $mobile-max-width) {
+    .grid {
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 16px;
+    }
+
+    & {
+      margin: 0 16px;
+    }
+
+    ::ng-deep .col-md-1 {
+      grid-column: span 1;
+    }
+    ::ng-deep .col-md-2 {
+      grid-column: span 2;
+    }
+    ::ng-deep .col-md-3 {
+      grid-column: span 3;
+    }
+    ::ng-deep .col-md-4 {
+      grid-column: span 4;
+    }
+    ::ng-deep .col-md-5 {
+      grid-column: span 4;
+    }
+    ::ng-deep .col-md-6 {
+      grid-column: span 4;
+    }
+    ::ng-deep .col-md-7 {
+      grid-column: span 4;
+    }
+    ::ng-deep .col-md-8 {
+      grid-column: span 4;
+    }
+    ::ng-deep .col-md-9 {
+      grid-column: span 4;
+    }
+    ::ng-deep .col-md-10 {
+      grid-column: span 4;
+    }
+    ::ng-deep .col-md-11 {
+      grid-column: span 4;
+    }
+    ::ng-deep .col-md-12 {
+      grid-column: span 4;
+    }
+
+    ::ng-deep .col-xs-0 {
+      display: none;
+    }
+
+    ::ng-deep .col-xs-1 {
+      grid-column: span 1;
+    }
+    ::ng-deep .col-xs-2 {
+      grid-column: span 2;
+    }
+    ::ng-deep .col-xs-3 {
+      grid-column: span 3;
+    }
+    ::ng-deep .col-xs-4 {
+      grid-column: span 4;
+    }
+  }
+
+  // ********************************** Tablet & Laptop Device ***********************************
+  @media screen and (min-width: $tablet-min-width) and (max-width: $laptop-max-width) {
+    .grid {
+      grid-template-columns: repeat(8, 1fr);
+      grid-gap: 16px;
+    }
+
+    & {
+      margin: 0 24px;
+    }
+
+    ::ng-deep .col-md-1 {
+      grid-column: span 1;
+    }
+    ::ng-deep .col-md-2 {
+      grid-column: span 2;
+    }
+    ::ng-deep .col-md-3 {
+      grid-column: span 3;
+    }
+    ::ng-deep .col-md-4 {
+      grid-column: span 4;
+    }
+    ::ng-deep .col-md-5 {
+      grid-column: span 5;
+    }
+    ::ng-deep .col-md-6 {
+      grid-column: span 6;
+    }
+    ::ng-deep .col-md-7 {
+      grid-column: span 7;
+    }
+    ::ng-deep .col-md-8 {
+      grid-column: span 8;
+    }
+    ::ng-deep .col-md-9 {
+      grid-column: span 8;
+    }
+    ::ng-deep .col-md-10 {
+      grid-column: span 8;
+    }
+    ::ng-deep .col-md-11 {
+      grid-column: span 8;
+    }
+    ::ng-deep .col-md-12 {
+      grid-column: span 8;
+    }
+
+    ::ng-deep .col-sm-0 {
+      display: none;
+    }
+
+    ::ng-deep .col-sm-1 {
+      grid-column: span 1;
+    }
+    ::ng-deep .col-sm-2 {
+      grid-column: span 2;
+    }
+    ::ng-deep .col-sm-3 {
+      grid-column: span 3;
+    }
+    ::ng-deep .col-sm-4 {
+      grid-column: span 4;
+    }
+    ::ng-deep .col-sm-5 {
+      grid-column: span 5;
+    }
+    ::ng-deep .col-sm-6 {
+      grid-column: span 6;
+    }
+    ::ng-deep .col-sm-7 {
+      grid-column: span 7;
+    }
+    ::ng-deep .col-sm-8 {
+      grid-column: span 8;
+    }
+
+    @media screen and (min-width: $laptop-min-width) {
+      .grid {
+        grid-gap: 24px;
+      }
+    }
+  }
+
+  // // ********************************** Laptop Device ***********************************
+
+  // @media screen and (min-width: $laptop-min-width) and (max-width: $laptop-max-width) {
+  //   .grid {
+  //     grid-template-columns: repeat(12, 1fr);
+  //     grid-gap: 24px;
+  //   }
+
+  //   & {
+  //     margin: 0 24px;
+  //   }
+  // }
+
+  // ********************************** Desktop Device ***********************************
+
+  @media screen and (min-width: $desktop-min-width) and (max-width: $desktop-max-width) {
+    .grid {
+      grid-template-columns: repeat(12, 1fr);
+      grid-gap: 32px;
+    }
+
+    & {
+      margin: 0 64px;
+    }
+  }
+
+  // ********************************** Desktop HD Device ***********************************
+
+  @media screen and (min-width: $desktophd-min-width) {
+    .grid {
+      grid-template-columns: repeat(12, 1fr);
+      grid-gap: 32px;
+    }
+
+    & {
+      margin: 0 auto;
+      max-width: 1440px;
+      width: 1312px;
+    }
+  }
+}

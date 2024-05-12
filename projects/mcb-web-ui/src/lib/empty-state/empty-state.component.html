@@ -1,0 +1,10 @@
+<div class="empty-state-container">
+  <div class="image-container {{state}}">
+    <img [src]="errorImage" />
+  </div>
+  <dsm-typography variant="h3" color="black" class="title">{{title}}</dsm-typography>
+  <dsm-typography variant="subtitle" color="support" class="description">{{description}}</dsm-typography>
+  <ng-container *ngIf="showBackButton">
+    <dsm-button variant="primary" size="large">{{action.title}}</dsm-button>
+  </ng-container>
+</div>

@@ -1,0 +1,128 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+$info: #007eb7;
+$warning: #ff9125;
+$success: #0d9b6a;
+$danger: $mcb-1-primary-1-default;
+$black: #000000;
+$white: #ffffff;
+$iconSize: 24px;
+
+.alert {
+  display: flex;
+  background-color: $white;
+  box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.1);
+  padding: 11px 16px;
+  border-radius: 4px;
+  position: relative;
+  font-family: lato-regular;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 288px;
+  border: 1px solid #E7E7E7;
+
+  &::before {
+    content: "";
+    width: 4px;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: $info;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    margin-left: 8px;
+    flex-grow: 1;
+  }
+
+  .wrapper{
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: center;
+  }
+
+  .alert-header{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .alert-link{
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .close {
+    cursor: pointer;
+    max-height: $iconSize;
+  }
+
+  .title {
+    padding: 2px 0 2px 0px;
+  }
+
+  .description {
+    padding: 2px 0 2px 0px;
+  }
+
+  &.info {
+    .placeholder {
+      background-color: $info;
+    }
+
+    &::before {
+      background-color: $info;
+    }
+  }
+
+  &.warning {
+    .placeholder {
+      background-color: $warning;
+    }
+
+    &::before {
+      background-color: $warning;
+    }
+  }
+
+  &.success {
+    .placeholder {
+      background-color: $success;
+    }
+
+    &::before {
+      background-color: $success;
+    }
+  }
+
+  &.danger {
+    .placeholder {
+      background-color: $danger;
+    }
+
+    &::before {
+      background-color: $danger;
+    }
+  }
+
+  img {
+    width: $iconSize;
+  }
+
+  .btn-link{
+    color: #1971C2;
+    font-family: Lato;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 20px;
+    text-decoration: none;
+  }
+}

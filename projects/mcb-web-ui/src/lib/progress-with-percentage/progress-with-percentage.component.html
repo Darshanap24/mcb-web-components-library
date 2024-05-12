@@ -1,0 +1,15 @@
+<div class="progress-bar-container">
+  <div class="horizontal-bar-with-percent">
+    <div class="buffer" *ngIf="getStatus() > 5"
+      [ngStyle]="{'width': (getStatus() + '%'), 'border-radius': getStatus() != 100 ? '7.5px 0 0 7.5px' : '8px'}">
+      <span>{{getStatus()}} %</span>
+    </div>
+    <div
+      [ngStyle]="{'width': getStatus()+'%', 'background-color': '#0B875D', 'border-radius': '7.5px 0 0 7.5px', 'color': getStatus() < 3 ? 'black': 'white', 'transition': '1s ease-in-out width'}"
+      *ngIf="getStatus() <= 5">
+      <span class="static">
+        <span>{{getStatus()}} %</span>
+      </span>
+    </div>
+  </div>
+</div>

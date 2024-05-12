@@ -1,0 +1,84 @@
+@import "~@angular/cdk/overlay-prebuilt.css";
+
+.dsm-dropdown-options {
+  box-shadow: 0 2px 8px 0 rgb(0 0 0 / 20%);
+  //   width: calc(100% - 2px);
+  // min-width: 336px;
+  max-height: 256px;
+  overflow-y: auto;
+  border-radius: 4px;
+  z-index: 1;
+  background-color: #ffffff;
+  padding: 8px 0;
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      cursor: pointer;
+      // border-bottom: 1px solid #dfdfdf;
+
+      &:hover {
+        background-color: #f1f1f1;
+      }
+
+      &.selected {
+        // background-color: #E5E6E6;
+        font-weight: "lato-bold";
+      }
+
+      .icon {
+        min-width: 24px;
+        margin-right: 16px;
+      }
+
+      .icon.disable {
+        opacity: 0.5;
+      }
+
+      .icon.disable {
+        opacity: 0.5;
+      }
+
+      &.disabled {
+        cursor: default;
+        color: #888a8b;
+        pointer-events: none;
+      }
+
+      .dd-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+      }
+
+      .codes {
+        margin-right: 16px;
+      }
+
+      .option-name {
+        width: 204px;
+        overflow-wrap: break-word;
+      }
+    }
+  }
+}
+
+.dsm-dropdown-options.opened {
+  display: block;
+
+  .icon .arrow {
+    width: 24px;
+    transform: rotate(180deg);
+  }
+}
+
+.dsm-dropdown-options.withoutLabel {
+  top: 42px;
+}

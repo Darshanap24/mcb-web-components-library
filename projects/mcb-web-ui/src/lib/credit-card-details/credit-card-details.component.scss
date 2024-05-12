@@ -1,0 +1,46 @@
+@import "../../../assets/scss/main.scss";
+
+.card-body{
+    padding: 15px;
+}
+
+.card-header{
+    margin-bottom: 8px;
+}
+
+.content{
+    margin-top: 20px;
+}
+
+.form-field{
+    padding-bottom: 15px;
+
+    &.col-span{
+        grid-column: span 6;
+    }
+
+    @media screen and (min-width: $tablet-min-width) and (max-width: $tablet-max-width) {
+        &.col-span {
+            grid-column: span 8;
+        }
+    }
+   
+    @media screen and (max-width: $mobile-max-width) {
+        &.col-span {
+            grid-column: span 4;
+        }
+    }
+
+}
+
+.card-details-container{
+    width: 350px;
+}
+
+.card-footer{
+    margin-top: 20px;
+}
+
+.grid-wrapper{
+    box-sizing: border-box;
+}

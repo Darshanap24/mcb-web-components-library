@@ -1,0 +1,35 @@
+  <div class="overlay" *ngIf="show">
+    <div class="modal-container {{size}}">
+      <div class="modal-header">
+        <div class="title">
+          <dsm-typography variant="body1" color="black">{{title}}</dsm-typography>
+        </div>
+        <a href="javascript:void(0);" class="modal-close" (click)="closeModal()">
+          <img src="assets/icons/1-Icons_1General_Close_24px_1Outlined.svg" />
+        </a>
+      </div>
+
+      <div class="modal-body {{size}}">
+        <!-- <dsm-typography color="support" variant="body2">{{content}}</dsm-typography> -->
+
+        <ng-content></ng-content>
+      </div>
+
+      <!-- <div class="modal-footer {{size}}" [ngStyle]="{'justify-content': !showLinkButton ? 'end' : 'space-between'}">
+        <div class="footer-links" *ngIf="showLinkButton">
+          <dsm-button variant="link" size="large" href="" fullWidth="true" (handleClick)="handleBtnLink($event)">
+            {{linkButtonLabel}}
+          </dsm-button>
+        </div>
+
+        <div class="footer-buttons">
+          <dsm-button variant="secondary" size="large" fullWidth="true" (handleClick)="handleBtnSecondary($event)">
+            {{cancelButtonLabel}}
+          </dsm-button>
+          <dsm-button variant="confirm" size="large" fullWidth="true" (handleClick)="handleBtnConfirm($event)">
+            {{confirmButtonLabel}}
+          </dsm-button>
+        </div>
+      </div> -->
+    </div>
+  </div>

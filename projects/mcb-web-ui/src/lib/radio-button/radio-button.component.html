@@ -1,0 +1,11 @@
+<div class="radio-button-group" *ngIf="options && options.length > 0" [ngClass]="{'flex-vertical': inline}">
+  <label *ngFor="let option of options" for="radio-{{option.id}}" class="{{option.disabled ? 'disabled' : ''}}">
+    <input type="radio" [name]="name" (change)="handleRbChange($event, option)" [value]="option.title"
+      id="radio-{{option.id}}" [formControl]="control" />
+    <span>
+      <dsm-typography variant="body2" color="{{option.disabled ? 'disabled':''}}" class="description">
+        {{option.title ? option.title: ""}}
+      </dsm-typography>
+    </span>
+  </label>
+</div>

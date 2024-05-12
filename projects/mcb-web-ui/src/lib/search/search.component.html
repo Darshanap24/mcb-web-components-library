@@ -1,0 +1,13 @@
+<div class="input-container">
+  <span class="input-field">
+    <img class="prefix_icon" src="assets/icons/1-Icons_1_General_Search_24px_1_Outlined.svg"
+      [ngClass]="{'disable-click': disabled}" />
+    <input name="search-input" placeholder="{{ placeholder }}" [formControl]="control"
+      (change)="handleSrchChange($event)" (keyup)="handleSrchKeyUp($event)" (keydown)="handleSrchKeyDown($event)"
+      (focus)="handleSrchFocus($event)" (blur)="handleSrchBlur($event)" type="text"
+      class="input input-w-prefix {{className}}" autocomplete="off" [attr.disabled]="disabled ? '' : null" />
+  </span>
+
+  <span *ngIf="helpText.length > 0" class="message">{{helpText}}</span>
+
+</div>

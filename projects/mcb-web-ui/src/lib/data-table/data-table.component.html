@@ -1,0 +1,15 @@
+<div class="data-table">
+    <div class="table-header">
+        <div *ngFor="let column of columns" class="col">
+            {{column.name}}
+            <img *ngIf="column.sortable" class="sort-icon" src="./sort.svg" />
+        </div>
+    </div>
+    <div class="rows">
+        <div *ngFor="let row of data" class="table-row" (click)="onClick(row)">
+            <div *ngFor="let column of columns" class="col">
+                <div [innerHTML]="column.cell ? column.cell(row[column.selector]) : row[column.selector]"></div>
+            </div>
+        </div>
+    </div>
+</div>

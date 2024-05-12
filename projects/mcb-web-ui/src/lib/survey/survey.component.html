@@ -1,0 +1,90 @@
+<dsm-grid columnSize="1">
+  <div class="grid-tile col-md-12 col-sm-8 col-xs-4">
+    <dsm-modal [show]="showModal" size="large">
+      <div class="container" *ngIf="!showThankyou">
+        <dsm-typography variant="h1" color="black"
+          >Rate your experience</dsm-typography
+        >
+        <div>
+          <span class="subtitle-text">
+            <dsm-typography variant="subtitle" color="support"
+              >How would you rate the service?</dsm-typography
+            >
+          </span>
+
+          <div class="rate-card">
+            <ng-container *ngFor="let item of ratings">
+              <div class="item-container" (click)="selectFeedback(item)">
+                <img
+                  [src]="item.selectedIcon"
+                  *ngIf="item.id == selectedEmoji.id"
+                />
+                <img
+                  [src]="item.unselectedIcon"
+                  *ngIf="item.id != selectedEmoji.id"
+                />
+                <div class="item-name">
+                  <dsm-typography variant="subtitle" color="support">{{
+                    item.title
+                  }}</dsm-typography>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="">
+            <dsm-divider state="horizontal" color="light"></dsm-divider>
+          </div>
+
+          <div class="feedback">
+            <dsm-textarea
+              label="Any comments?"
+              placeholder="Hint"
+              [control]="feedbackMsg"
+              [rows]="3"
+            ></dsm-textarea>
+          </div>
+
+          <div class="modal-footer">
+            <dsm-button
+              variant="primary"
+              size="medium"
+              (handleClick)="submitForm()"
+              [disabled]="!selectedEmoji.title"
+            >
+              Submit
+            </dsm-button>
+          </div>
+        </div>
+      </div>
+
+      <div class="success-container" *ngIf="showThankyou">
+        <div class="success-icon">
+          <img src="assets/icons/Status_Check_circle_Filled.svg" class="icon" />
+        </div>
+        <div>
+          <div class="title">
+            <dsm-typography color="black" variant="h1"
+              >Thank you</dsm-typography
+            >
+          </div>
+          <div class="subtitle">
+            <dsm-typography color="black" variant="body1"
+              >Thanks for pointing out what we can do better in the future; we
+              really appreciate your valuable feedback.
+            </dsm-typography>
+          </div>
+        </div>
+
+        <div class="close-btn">
+          <dsm-button
+            variant="primary"
+            size="medium"
+            (handleClick)="(closeModal)"
+            >Close the window</dsm-button
+          >
+        </div>
+      </div>
+    </dsm-modal>
+  </div>
+</dsm-grid>

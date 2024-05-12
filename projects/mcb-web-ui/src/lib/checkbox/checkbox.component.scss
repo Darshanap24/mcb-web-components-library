@@ -1,0 +1,95 @@
+@import "../../../../../dsm-token/dsm-styles.scss";
+@import "../../../assets/scss/main.scss";
+
+:host {
+  display: flex;
+}
+
+.cb-label {
+  width: 100%;
+  display: inline-block;
+  // padding: 7px;
+}
+
+.custom-cb {
+  position: absolute;
+  opacity: 0;
+
+  & + .check span {
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  // Box.
+  & + .check span:before {
+    content: "";
+    display: inline-block;
+    vertical-align: middle;
+    width: 24px;
+    height: 24px;
+    background: white;
+    border: 1px solid #7a7a7a;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  // Box hover
+  &:hover + .check span:before {
+    border: 1px solid #a3a3a3;
+  }
+
+  // Box checked
+  &:checked + .check span:before {
+    background: #000;
+    border: 1px solid #000;
+  }
+
+  // Disabled state span.
+  &:disabled + .check span {
+    color: #888a8b;
+    cursor: auto;
+  }
+
+  // Disabled box.
+  &:disabled + .check span:before {
+    box-shadow: none;
+    background: #f1f1f1;
+    border-color: #f1f1f1;
+  }
+
+  &:disabled + .check span:after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 12px;
+    background: #cbcbcb;
+    width: 2px;
+    height: 2px;
+    box-shadow: 2px 0 0 #cbcbcb, 4px 0 0 #cbcbcb, 4px -2px 0 #cbcbcb,
+      4px -4px 0 #cbcbcb, 4px -6px 0 #cbcbcb, 4px -8px 0 #cbcbcb;
+    transform: rotate(45deg);
+  }
+
+  &:checked + .check span:after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 12px;
+    background: white;
+    width: 2px;
+    height: 2px;
+    box-shadow: 2px 0 0 white, 4px 0 0 white, 4px -2px 0 white, 4px -4px 0 white,
+      4px -6px 0 white, 4px -8px 0 white;
+    transform: rotate(45deg);
+  }
+}
+
+.d-flex {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  .label {
+    align-self: center;
+  }
+}

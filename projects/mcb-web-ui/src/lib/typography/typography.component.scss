@@ -1,0 +1,167 @@
+@import "../../../../../dsm-token/dsm-styles.scss";
+@import "../../../assets/scss/main.scss";
+
+.hero {
+  font-size: 40px;
+  font-weight: bold;
+  line-height: 48px;
+  font-family: "lato-bold", "arial", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.h1 {
+  @extend .hero;
+  -webkit-font-smoothing: antialiased;
+
+  @media screen and (max-width: $xs-max-width) {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
+.h2 {
+  @extend .hero;
+  font-size: 32px;
+  line-height: 40px;
+  -webkit-font-smoothing: antialiased;
+
+  @media screen and (max-width: $xs-max-width) {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+.h3 {
+  @extend .h2;
+  font-size: 24px;
+  line-height: 32px;
+  font-family: "lato-bold", "arial", sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  @media screen and (max-width: $xs-max-width) {
+    font-size: 20px;
+    line-height: 24px;
+  }
+}
+
+.h4 {
+  @extend .h3;
+  font-size: 20px;
+  line-height: 28px;
+  font-family: "lato-bold", "arial", sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  @media screen and (max-width: $xs-max-width) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.body1 {
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 24px;
+  font-family: "lato-regular", "arial", sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  &.bold {
+    font-weight: bold;
+  }
+
+  &.link {
+    color: #1b71c2;
+    cursor: pointer;
+  }
+}
+
+.body2 {
+  @extend .body1;
+  line-height: 20px;
+  font-size: 14px;
+}
+
+.subtitle {
+  @extend .body1;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.caption {
+  @extend .body1;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.subheader {
+  @extend .body1;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.smallText {
+  @extend .body1;
+  font-size: 11px;
+  line-height: 18px;
+
+  &.bold {
+    font-weight: 500;
+  }
+}
+
+// Alignment
+.left {
+  text-align: left;
+  display: block !important;
+}
+
+.center {
+  text-align: center;
+  display: block !important;
+}
+
+.right {
+  text-align: right;
+  display: block !important;
+}
+
+.justify {
+  text-align: justify;
+  display: block !important;
+}
+
+// Color variants
+.black {
+  color: #000000;
+}
+
+.support {
+  color: #56585a;
+  font-family: "lato-regular", "arial", sans-serif;
+}
+
+.disabled {
+  color: #ababab;
+  cursor: not-allowed;
+  font-family: "lato-regular", "arial", sans-serif;
+}
+
+.white {
+  color: #ffffff;
+}
+
+// display
+.initial {
+  display: initial;
+}
+
+.block {
+  display: block;
+}
+
+.inline {
+  display: inline;
+}
+
+.caps {
+  text-transform: uppercase;
+}

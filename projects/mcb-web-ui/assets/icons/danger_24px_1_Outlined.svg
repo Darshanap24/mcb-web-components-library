@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>556A08C1-3637-4C56-B734-49B9FCDA05A0</title>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="24" height="24"></rect>
+    </defs>
+    <g id="Icons-24px" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1---Icons/2-Notifications/4-Danger/24px/1-Outlined">
+            <mask id="mask-2" fill="white">
+                <use xlink:href="#path-1"></use>
+            </mask>
+            <use id="mask" fill-opacity="0" fill="#FFFFFF" xlink:href="#path-1"></use>
+            <g id="shape" mask="url(#mask-2)" fill="#ffffff" fill-rule="nonzero">
+                <g transform="translate(2.000000, 2.000000)" id="Shape">
+                    <path d="M10,0 C15.5228,0 20,4.477 20,10 C20,15.523 15.5228,20 10,20 C4.47715,20 0,15.523 0,10 C0,4.477 4.47715,0 10,0 Z M10,1 C5.02944,1 1,5.029 1,10 C1,14.971 5.02944,19 10,19 C14.9706,19 19,14.971 19,10 C19,5.029 14.9706,1 10,1 Z M10,14 C10.4142,14 10.75,14.336 10.75,14.75 C10.75,15.164 10.4142,15.5 10,15.5 C9.5858,15.5 9.25,15.164 9.25,14.75 C9.25,14.336 9.5858,14 10,14 Z M10,4 C10.2761,4 10.5,4.224 10.5,4.5 L10.5,11.5 C10.5,11.776 10.2761,12 10,12 C9.7239,12 9.5,11.776 9.5,11.5 L9.5,4.5 C9.5,4.224 9.7239,4 10,4 Z"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,47 @@
+.collapsible-container{
+    width: 100%;
+
+    .collapsible-title{
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+    }
+
+    .title-text {
+        padding: 12px 0;
+    }
+
+    .arrow {
+        img {
+            width: 24px;
+            height: 24px;
+        }
+
+        &.revert {
+            img {
+                transform: rotate(180deg)
+            }
+        }
+    }
+
+    .collapsible-body {
+        max-height: 0;
+        height: auto;
+        transition: max-height 0.4s ease;
+        overflow: hidden;
+
+        .content{
+            padding: 16px 0;
+        }
+        
+        // display: none;
+    }
+
+    .collapse {
+        max-height: 500px;
+        overflow-y: auto;
+    }
+
+}

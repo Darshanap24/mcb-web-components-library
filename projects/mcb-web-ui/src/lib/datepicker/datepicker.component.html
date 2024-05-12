@@ -1,0 +1,103 @@
+<div class="datepicker-container">
+  <div class="input-wrapper">
+    <div *ngIf="label && label.length > 0" class="label-container">
+      <dsm-typography variant="body1" color="support"
+        >{{ label }}
+      </dsm-typography>
+      <span class="star" *ngIf="required"> *</span>
+      <img *ngIf="showInfoIcon" src="assets/icons/info.svg" />
+      <span *ngIf="!required" class="optional">(Optional)</span>
+    </div>
+
+    <span class="input-field">
+      <input
+        [id]="id"
+        allowOnlyDates
+        allowOnlyNumber
+        [name]="name"
+        placeholder="{{ placeholder }}"
+        [formControl]="control"
+        (change)="dateInputChange($event)"
+        (keyup)="dateInputKeyUp($event)"
+        (keydown)="dateInputKeyDown($event)"
+        (focus)="dateInputFocus($event)"
+        (blur)="dateInputBlur($event)"
+        [readonly]="readOnly"
+        type="text"
+        class="input input-w-sufix {{ className }}"
+        [attr.disabled]="disabled ? '' : null"
+        [value]="value"
+        autocomplete="off"
+        maxlength="21"
+        [ngClass]="
+          control && control.invalid && control.value != '' ? 'invalid' : null
+        "
+      />
+      <img
+        class="trailing_icon"
+        src="assets/icons/1-Icons_1_General_Calendar_24px_1_Outlined.svg"
+        [ngClass]="{ 'disable-click': disabled }"
+        (click)="openCalendar()"
+      />
+    </span>
+
+    <span
+      *ngIf="helpText.length > 0 && errorMessage.length == 0"
+      class="message"
+      >{{ helpText }}</span
+    >
+    <span *ngIf="errorMessage && errorMessage.length > 0" class="message">
+      <span class="error" *ngFor="let error of errorMessage">{{ error }}</span>
+    </span>
+  </div>
+
+  <div class="calendar" *ngIf="showCalendar">
+    <dsm-card type="default">
+      <div class="card-header">
+        <span class="arrow backward" (click)="prevMonth()">
+          <img src="assets/icons/general_Chevron_left_40px_1Outlined.svg" />
+        </span>
+        <div class="month-name">
+          {{ getMonthLabel() }}
+        </div>
+        <span class="arrow forward" (click)="nextMonth()">
+          <!-- [ngClass]="{'disabled': isDisabledMonth(currentSelectedDate)}" -->
+          <img src="assets/icons/general_Chevron_right_40px_1Outlined.svg" />
+        </span>
+      </div>
+
+      <div class="dates-container" *ngIf="weeks && weeks.length > 0">
+        <table class="month-table">
+          <thead>
+            <tr class="week-days">
+              <td class="list-item" *ngFor="let name of namesOfDays">
+                {{ name }}
+              </td>
+            </tr>
+          </thead>
+
+          <tbody *ngIf="weeks && weeks.length > 0">
+            <tr class="week-dates" *ngFor="let week of weeks">
+              <ng-container *ngIf="week && week.length > 0">
+                <td
+                  class="list-item"
+                  *ngFor="let day of week"
+                  [ngClass]="{
+                    today: day.selected ? false : day.today,
+                    selected: day.selected,
+                    disabled: !isSelectedMonth(day.mDate)
+                  }"
+                  (click)="dateClick(day)"
+                >
+                  <span [ngClass]="{ number: day.selected }" *ngIf="day">
+                    {{ day.mDate.date() }}
+                  </span>
+                </td>
+              </ng-container>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </dsm-card>
+  </div>
+</div>

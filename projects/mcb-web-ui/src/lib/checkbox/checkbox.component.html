@@ -1,0 +1,21 @@
+<label class="cb-label" for="custom-cb-{{ uniqId }}">
+  <input
+    class="custom-cb"
+    [name]="name"
+    id="custom-cb-{{ uniqId }}"
+    type="checkbox"
+    (change)="cbChange($event, text)"
+    [(checked)]="isCbChecked"
+    [disabled]="disabled"
+    [formControl]="control"
+  />
+  <!-- [formControl]="control" -->
+
+  <div class="check">
+    <span class="d-flex">
+      <div class="label">
+        <dsm-typography variant="body2">{{ text }}</dsm-typography>
+      </div>
+    </span>
+  </div>
+</label>

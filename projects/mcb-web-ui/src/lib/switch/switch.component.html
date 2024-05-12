@@ -1,0 +1,10 @@
+<div class="switch-wrapper" id="switch-{{uniqId}}" [ngClass]="{'revert': labelPosition === 'before'}">
+  <div class="switch-bg" [ngClass]="{'active' : checked == true, 'inactive': checked == false}"
+    (click)="toggleSwitch()">
+    <div class="knob" [ngClass]="{'active': checked == true, 'inactive': checked == false}"></div>
+  </div>
+
+  <span class="label {{labelPosition}}">
+    <dsm-typography variant="subheader" fontWeight="bold">{{label}}</dsm-typography>
+  </span>
+</div>

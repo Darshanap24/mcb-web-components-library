@@ -1,0 +1,85 @@
+.container{ 
+    width: 500px;
+}
+
+.subtitle-text{
+    display: block;
+    margin-top: 24px;
+}
+
+.rate-card {
+    display: flex;
+    margin: 8px 0 16px 0;
+    // justify-content: space-between;
+    align-items: center;
+}
+
+.item-container{
+    max-width: 64px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.item-name {
+    margin-top: 10px;
+}
+
+.feedback {
+    margin: 24px 0;
+}
+
+.modal-footer {
+    text-align: right;
+}
+
+.star-filled{ 
+    width: 48px;
+}
+
+.star-outlined{ 
+    width: 48px;
+}
+
+.tag-list {
+    margin: 8px 0;
+
+    .tag-item {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+
+    .tag-item:not(:first-child){ 
+        margin-right: 8px;
+    }
+    
+    .tag-item:not(:last-child){ 
+        margin-right: 8px;
+    }
+}
+
+.success-container{
+    padding: 80px 32px;
+    text-align: 'center';
+    .success-icon{
+        text-align: center;
+        margin-bottom: 15px;
+        .icon{
+            width: 135px;
+            height: 135px;
+        }
+    }
+
+    .title{ 
+        text-align: center;
+    }
+    .subtitle{ 
+        text-align: center;
+        width: 321px;
+        margin-top: 20px;
+    }
+
+    .close-btn {
+        text-align: center;
+    margin-top: 40px;
+    }
+}

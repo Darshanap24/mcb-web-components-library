@@ -1,0 +1,21 @@
+{
+  "color": {
+    "1-primary": {
+      "1-default": {
+        "value": "rgb(220, 20, 61)"
+      },
+      "2-lightest": {
+        "value": "rgb(249, 219, 226)"
+      },
+      "3-lighter": {
+        "value": "rgb(230, 90, 119)"
+      },
+      "4-darker": {
+        "value": "rgb(153, 13, 42)"
+      },
+      "5-darkest": {
+        "value": "rgb(120, 10, 33)"
+      }
+    }
+  }
+}

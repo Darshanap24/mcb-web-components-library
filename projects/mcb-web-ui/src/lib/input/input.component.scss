@@ -1,0 +1,241 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+$black: #000000;
+
+.input-container {
+  font-family: Arial;
+  display: flex;
+  flex-direction: column;
+  // min-width: 320px;
+  // width: max-content;
+  position: relative;
+  text-align: left;
+
+  .label-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+
+    .label {
+      color: #55585A;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0;
+      font-family: 'Lato-regular';
+    }
+
+    .optional {
+      margin-left: 8px;
+      color: #a3a3a3;
+      line-height: 20px;
+      font-size: 14px;
+    }
+
+    img {
+      max-width: 24px;
+      margin-left: 8px;
+    }
+
+    +textarea,
+    +input {
+      +.icon {
+        top: 39px;
+        transform: none;
+      }
+    }
+  }
+
+  .error {
+    color: $mcb-1-primary-1-default;
+    display: block;
+  }
+
+  .disable-click {
+    pointer-events: none;
+  }
+
+  .input-field {
+    display: block;
+    position: relative;
+  }
+
+  input,
+  textarea {
+    padding: 8px 8px 8px 8px;
+    box-sizing: border-box;
+    outline: none;
+    height: 40px;
+    // min-width: 336px;
+    width: 100%;
+    border: 1px solid #CBCBCB;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0);
+    color: #000000;
+    font-family: 'lato-regular';
+    font-size: 16px;
+    letter-spacing: 0;
+    line-height: 24px;
+
+
+    @media (min-width : $sm-mobile-min-width) and (max-width: $tablet-max-width) {
+      width: 100%;
+      min-width: auto;
+    }
+
+    &::placeholder {
+      color: #a3a3a3;
+    }
+
+    &:focus {
+      color: $black;
+      border-color: $black;
+    }
+
+    &:read-only {
+      border: 0;
+      resize: none;
+
+      &:focus {
+        +.icon {
+          display: none;
+        }
+      }
+    }
+
+    &:disabled {
+      background-color: #f1f1f1;
+      border-color: #f1f1f1;
+      color: #A3A3A3;
+
+      &::placeholder {
+        color: #A3A3A3;
+        ;
+      }
+    }
+
+    &.invalid {
+      border-color: $mcb-1-primary-1-default;
+    }
+
+
+  }
+
+  input {
+    text-align: left;
+
+    &.input-w-prefix {
+      padding: 8px 8px 8px 35px;
+    }
+
+    &.input-w-sufix {
+      padding: 8px 35px 8px 8px;
+    }
+  }
+
+  textarea {
+    height: 80px;
+    padding: 12px 40px 12px 15px;
+    resize: vertical;
+
+    +.icon {
+      transform: none;
+      top: 12px;
+    }
+  }
+
+
+  .select-container {
+    display: flex;
+    /* height: 40px; */
+    width: 320px;
+    border: 1px solid #CBCBCB;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0);
+    align-items: center;
+    padding: 8px 8px 8px 16px;
+    cursor: pointer;
+
+    .selected-option {
+      display: block;
+      width: 100%;
+    }
+
+    .icon {
+      padding-left: 8px;
+      cursor: pointer;
+
+      img {
+        display: block;
+        width: 24px;
+        height: 24px;
+      }
+
+      .up-arrow {
+        transform: rotate(180deg);
+      }
+    }
+
+    &.disabled {
+      background-color: #f1f1f1;
+      border-color: #f1f1f1;
+      color: #A3A3A3;
+      pointer-events: none;
+    }
+
+    &:focus-within {
+      color: $black;
+      border-color: $black;
+    }
+
+    &.readonly {
+      border: 0;
+      resize: none;
+      pointer-events: none;
+
+      .icon {
+        display: none;
+      }
+    }
+  }
+
+  .date-picker-holder {
+    display: flex;
+    justify-content: center;
+  }
+
+  .trailing_icon {
+    position: absolute;
+    width: 20px;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+
+  }
+
+  .prefix_icon {
+    position: absolute;
+    width: 20px;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+
+  }
+
+  .message {
+    display: inline-block;
+    color: #55585a;
+    font-family: 'lato-regular';
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 20px;
+    margin-top: 4px;
+    margin-left: 8px;
+  }
+
+  .star {
+    margin-left: 8px;
+  }
+}

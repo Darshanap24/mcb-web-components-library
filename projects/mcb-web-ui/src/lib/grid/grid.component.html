@@ -1,0 +1,9 @@
+<div class="container" [ngClass]="{ 'no-margin': noMargin }">
+  <div class="grid {{ className }}">
+    <ng-container
+      *ngFor="let item of [].constructor(columnSize); let i = index"
+    >
+      <ng-content select=".grid-tile"></ng-content>
+    </ng-container>
+  </div>
+</div>

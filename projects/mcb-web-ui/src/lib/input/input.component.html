@@ -1,0 +1,28 @@
+<div class="input-container" *ngIf="control">
+  <div *ngIf="label && label.length > 0" class="label-container">
+    <dsm-typography variant="body1" color="support">{{label}} </dsm-typography>
+    <span class="star" *ngIf="required"> *</span>
+    <img *ngIf="showInfoIcon" src="assets/icons/info.svg" />
+    <span *ngIf="!required" class="optional">(Optional)</span>
+  </div>
+
+  <span class="input-field">
+    <img class="prefix_icon" [src]="iconUrl" (click)="handleInputIconClick()" [ngClass]="{'disable-click': disabled}"
+      *ngIf="iconUrl && position == 'start'" />
+    <input name="text-input" [placeholder]="placeholder" [formControl]="control" (change)="handleChange($event)"
+      (keyup)="handleKeyUp($event)" (keydown)="handleKeyDown($event)" (focus)="handleFocus($event)"
+      (blur)="handleBlur($event)" (input)="handleOnInput($event)" [readonly]="readOnly" [maxlength]="maxlength" [minlength]="minlength"
+      [pattern]="pattern" type="text" class="input {{className}}"
+      [ngClass]="{'input-w-prefix': position && position == 'start', 'input-w-sufix': position && position == 'end', 'invalid': control && control.invalid && control.touched}"
+      [attr.disabled]="disabled ? '' : null" autocomplete="off" />
+    <img class="trailing_icon" [src]="iconUrl" (click)="handleInputIconClick()" [ngClass]="{'disable-click': disabled}"
+      *ngIf="iconUrl && position == 'end'" />
+  </span>
+
+  <span *ngIf="helpText && helpText.length > 0 && errorMessage && errorMessage.length == 0" class="message">{{helpText}}
+  </span>
+  <span *ngIf="control && control.invalid && control.touched && errorMessage && errorMessage.length > 0"
+    class="message">
+    <span class="error" *ngFor="let error of errorMessage">{{error}}</span>
+  </span>
+</div>

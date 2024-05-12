@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="28px" height="24px" viewBox="0 0 28 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>E20196DF-7270-4009-841F-C857A3D9272A</title>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="28" height="20" rx="2"></rect>
+    </defs>
+    <g id="Flags" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="MG" transform="translate(0.000000, 2.000000)">
+            <mask id="mask-2" fill="white">
+                <use xlink:href="#path-1"></use>
+            </mask>
+            <rect stroke="#F5F5F5" stroke-width="0.5" x="0.25" y="0.25" width="27.5" height="19.5" rx="2"></rect>
+            <path d="M28,9.33333333 L28,20 L9.33333333,20 L9.33266667,9.33333333 L28,9.33333333 Z" id="Combined-Shape" fill="#149047" mask="url(#mask-2)"></path>
+            <path d="M28,0 L28,9.33333333 L9.333,9.333 L9.33333333,0 L28,0 Z" id="Combined-Shape" fill="#F84F4B" mask="url(#mask-2)"></path>
+        </g>
+    </g>
+</svg>

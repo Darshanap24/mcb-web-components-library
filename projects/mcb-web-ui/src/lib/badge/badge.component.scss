@@ -1,0 +1,43 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+.badge-container {
+  text-align: center;
+  display: inline-block;
+  padding: 0px 5px;
+  border-radius: 8px;
+  min-width: 6px;
+
+    .badge-variant {
+      color: #FFFFFF;
+      font-family: 'lato-regular';
+      font-size: 9px;
+      letter-spacing: 0;
+      line-height: 16px;
+    }
+
+
+    &.success {
+      background-color: #0B875D;
+    }
+
+    &.info {
+      background-color: #007EB7;
+    }
+
+    &.danger {
+      background-color: #DC143D;
+    }
+
+    &.warning {
+      background-color: #FF9125;
+    }
+
+    &.counter {
+      background-color: #000000;
+    }
+
+    &.secondary {
+      background-color: #55585A;
+    }
+}

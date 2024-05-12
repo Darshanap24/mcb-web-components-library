@@ -1,0 +1,89 @@
+<div class="container">
+  <dsm-grid columnSize="2">
+    <div
+      class="grid-tile col-md-6 col-sm-4 left-container"
+      [ngStyle]="{ backgroundImage: 'url(' + coverImage + ')' }"
+    ></div>
+
+    <div class="grid-tile col-md-6 col-sm-8 col-xs-4 right-container">
+      <div class="content-container">
+        <div
+          class="logo"
+          [ngStyle]="{ backgroundImage: 'url(' + logo + ')' }"
+        ></div>
+        <div *ngIf="!!title" class="header">
+          <dsm-typography
+            variant="h1"
+            fontWeight="bold"
+            color="black"
+            display="block"
+          >
+            {{ title }}
+          </dsm-typography>
+        </div>
+        <div *ngIf="!!description" class="subheader">
+          <dsm-typography variant="subtitle" color="support" display="block">
+            {{ description }}
+          </dsm-typography>
+        </div>
+        <div class="form-container">
+          <form
+            class="form-group"
+            [formGroup]="formGroupInstance"
+            (ngSubmit)="handleLogin(formGroupInstance)"
+            novalidate
+          >
+            <div class="form-row">
+              <dsm-input
+                label="Username"
+                placeholder="Enter username"
+                [control]="formGroupInstance.controls.userName"
+                [position]="position"
+              >
+              </dsm-input>
+            </div>
+            <div class="form-row no--margin">
+              <dsm-password
+                type="password"
+                label="Password"
+                placeholder="Enter password"
+                [control]="formGroupInstance.controls.password"
+              >
+              </dsm-password>
+            </div>
+            <div class="forgot-pwd-row">
+              <div
+                class="link"
+                *ngIf="showForgotPassword && showForgotPassword == true"
+              >
+                <dsm-button
+                  variant="link"
+                  size="medium"
+                  [href]="forgotPasswordPageLink"
+                  >Forgot Password</dsm-button
+                >
+              </div>
+              <ng-content select="[content]"></ng-content>
+            </div>
+            <div class="form-row">
+              <dsm-button
+                type="submit"
+                size="medium"
+                variant="confirm"
+                [fullWidth]="true"
+                [disabled]="!enableLoginBtn()"
+                >Sign in
+              </dsm-button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dsm-grid>
+</div>
+
+<dsm-grid columnSize="1" [noMargin]="true">
+  <div class="footer-grid grid-tile col-md-12 col-sm-8 col-xs-4">
+    <dsm-footer variant="copyrights"></dsm-footer>
+  </div>
+</dsm-grid>

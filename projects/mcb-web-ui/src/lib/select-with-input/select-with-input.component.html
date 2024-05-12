@@ -1,0 +1,32 @@
+<div class="select-input-container ">
+
+  <!-- Dropdown label -->
+  <div *ngIf="label && label.length > 0" class="label-container">
+    <dsm-typography variant="body1" color="support">{{label}} </dsm-typography>
+    <span class="star" *ngIf="required"> *</span>
+    <span *ngIf="!required" class="optional">(Optional)</span>
+  </div>
+
+  <!-- Dropdown Container starts -->
+  <div class="select-container" (click)="dropdownClicked()"
+    [ngClass]="{'disabled': disabled, 'readonly': readOnly,'multi-select' : multiple, 'invalid': isInvalid()}"
+    tabindex="1" id="dropdown-container">
+
+    <dsm-flag-select [Items]="options" [variant]="variant" [showOptionList]="showHideOptions" [showCodes]="showCodes" [withInput]="true"
+      [control]="dropdownControl" placeholder="Select" variant="flag" [columnFixed]="columnFixed"></dsm-flag-select>
+
+    <!-- ********** Input Text box ********* -->
+    <div class="input-container">
+      <input type="text" name="text-input" [placeholder]="inputPlaceholder" [formControl]="inputControl"
+        (change)="handleChange($event)" (keyup)="handleKeyUp($event)" (keydown)="handleKeyDown($event)"
+        (focus)="handleFocus($event)" (blur)="handleBlur($event)" (input)="handleOnInput($event)" [readonly]="readOnly" [maxlength]="maxlength"
+        [minlength]="minlength" [attr.disabled]="disabled ? '' : null" [pattern]="pattern" class="input"
+        autocomplete="off" [ngClass]="{'invalid': isInvalid()}" />
+    </div>
+
+  </div>
+  <span *ngIf="inputControl && inputControl.invalid && inputControl.touched && errorMessage && errorMessage.length > 0"
+    class="message">
+    <span class="error" *ngFor="let error of errorMessage">{{error}}</span>
+  </span>
+</div>

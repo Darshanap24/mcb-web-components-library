@@ -1,0 +1,30 @@
+<ng-template #contentTpl>
+  <ng-content></ng-content>
+</ng-template>
+
+<button
+  *ngIf="isLinkButton()"
+  [type]="type"
+  (click)="btnClick($event)"
+  [disabled]="disabled"
+  class="dsm-btn dsm-btn-link link {{ size }} {{ className }} {{
+    fullWidth ? 'full-width' : ''
+  }} {{ disabled ? 'disabled' : '' }}"
+>
+  <a [attr.href]="!!href ? href : null" class=" {{ className }}">
+    <ng-container *ngTemplateOutlet="contentTpl"></ng-container>
+  </a>
+</button>
+<button
+  *ngIf="!isLinkButton()"
+  [type]="type"
+  (click)="btnClick($event)"
+  [disabled]="disabled"
+  class="dsm-btn {{ variant }} {{ size }} {{ className }} {{
+    disabled ? 'disabled' : ''
+  }} {{ fullWidth ? 'full-width' : '' }}"
+>
+  <ng-container *ngTemplateOutlet="contentTpl"></ng-container>
+</button>
+
+<!-- [ngStyle]="styles" throws error-->

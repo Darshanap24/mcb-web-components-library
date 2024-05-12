@@ -1,0 +1,30 @@
+@import "../../../../dsm-token/dsm-styles.scss";
+
+$font-family: 'Lato-regular';
+
+// Breakpoints
+$sm: 320px;
+$md: 768px;
+$lg: 1024px;
+$xl: 1440px;
+
+$sm-mobile-min-width: 320px;
+$md-mobile-min-width: 360px;
+$mobile-max-width: 480px;
+$tablet-min-width: 481px;
+$xs-max-width: 640px;
+$sm-min-width: 768px;
+$md-min-width: 1200px;
+$tablet-max-width: 768px;
+$laptop-min-width: 769px;
+$laptop-max-width: 1024px;
+$desktop-min-width: 1025px;
+$desktop-max-width: 1439px;
+$desktophd-min-width: 1440px;
+$desktophd-max-width: 1919px;
+$desktopxhd-min-width: 1920px;
+
+// Colors
+$white: #ffffff;
+$black: #000000;
+$footer-background: $mcb-2-secondary-1-default;

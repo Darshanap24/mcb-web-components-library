@@ -1,0 +1,15 @@
+<div class="two-column-container">
+  <dsm-grid columnSize="2" [className]="reverseColumn ? 'reverse-grid' : ''">
+    <div
+      class="grid-tile col-md-6 col-sm-0 col-xs-0 column-one-container"
+      *ngIf="image"
+    >
+      <img [src]="image" class="content-cover-img" />
+    </div>
+    <div class="grid-tile col-md-6 col-sm-4 col-xs-4 column-two-container">
+      <div class="content-body">
+        <ng-content></ng-content>
+      </div>
+    </div>
+  </dsm-grid>
+</div>

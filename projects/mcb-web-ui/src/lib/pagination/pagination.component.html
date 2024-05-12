@@ -1,0 +1,17 @@
+<div class="pagination-container" *ngIf="variant == 'number'">
+  <img [ngClass]="{'disabled' : currentPage <= 1, 'invert': true}" (click)="goToFirstPage()"
+    src="assets/icons/pg_extreme_right_arrow.svg" *ngIf="showActionButtons" />
+  <img [ngClass]="{'disabled' : currentPage <= 1, 'invert': true}" (click)="gotoPrevious()"
+    src="assets/icons/pg_right_arrow.svg" *ngIf="showActionButtons" />
+  <span *ngFor="let number of pageNumbers" [attr.data-page]="number"
+    [ngClass]="currentPage === number ? 'selected' : ''" (click)="handlePageClick(number)">{{number}}</span>
+  <img [ngClass]="currentPage >= totalPages ? 'disabled' : ''" (click)="gotoNext()"
+    src="assets/icons/pg_right_arrow.svg" *ngIf="showActionButtons" />
+  <img [ngClass]="currentPage >= totalPages ? 'disabled' : ''" (click)="goToLastPage()"
+    src="assets/icons/pg_extreme_right_arrow.svg" *ngIf="showActionButtons" />
+</div>
+
+<div class="dot-pagination-container" *ngIf="variant == 'dot'">
+  <span *ngFor="let number of pageNumbers" [attr.data-page]="number" [ngClass]="currentPage == number ? 'selected' : ''"
+    (click)="handlePageClick(number)"></span>
+</div>

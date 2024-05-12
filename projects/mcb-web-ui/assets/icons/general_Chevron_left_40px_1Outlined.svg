@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>23F25BE3-EC74-4819-964E-546F8C88EC09</title>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="40" height="40"></rect>
+    </defs>
+    <g id="Icons-40px" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1---Icons/1-General/Chevron_left/40px/1-Outlined">
+            <mask id="mask-2" fill="white">
+                <use xlink:href="#path-1"></use>
+            </mask>
+            <use id="mask" fill-opacity="0" fill="#FFFFFF" xlink:href="#path-1"></use>
+            <g id="🎨-colour" mask="url(#mask-2)" fill="#55585A">
+                <g transform="translate(11.666667, 8.333333)">
+                    <path d="M0,10.8333818 C0,10.5710818 0.123495,10.3240984 0.333333333,10.1667151 L13.6666667,0.166716774 C14.03485,-0.109426559 14.5572,-0.0348082257 14.8333333,0.333381774 C15.1094833,0.701571774 15.03485,1.22391511 14.6666667,1.50004844 L2.22221667,10.8333818 L14.6666667,20.1667151 C15.03485,20.4428818 15.1094833,20.9652151 14.8333333,21.3333818 C14.5572,21.7015484 14.03485,21.7762151 13.6666667,21.5000484 L0.333333333,11.5000484 C0.123495,11.3426651 0,11.0956818 0,10.8333818 Z"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

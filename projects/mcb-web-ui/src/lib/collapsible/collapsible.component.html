@@ -1,0 +1,17 @@
+<div class="collapsible-container">
+  <div class="collapsible-title" (click)="toggleAccordion()">
+    <div class="title-text">
+      <dsm-typography variant="body1" fontFamily="lato-bold">{{title}}</dsm-typography>
+    </div>
+    <div class="arrow" [ngClass]="{'revert': collapse}">
+      <img src="assets/icons/down-arrow.svg" />
+    </div>
+  </div>
+
+  <dsm-divider state="horizontal" color="light"></dsm-divider>
+  <div class="collapsible-body" [ngClass]="{'collapse': collapse}">
+    <div class="content">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>

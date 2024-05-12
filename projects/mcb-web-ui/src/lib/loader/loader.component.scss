@@ -1,0 +1,123 @@
+$spinner-large-width: 6px;
+$spinner-medium-width: 4px;
+$spinner-small-width: 2px;
+$spinner-color: #6CAFFF;
+
+.lds-ring {
+  display: block;
+  position: relative;
+}
+
+.lds-ring div {
+  // box-sizing: border-box;
+  display: block;
+  position: absolute;
+  border-radius: 50%;
+  animation: lds-ring 1.2s cubic-bezier(0.5, 0.75, 1, 0.75) infinite;
+  border-color: $spinner-color $spinner-color transparent transparent;
+
+  &.large {
+    width: 100px;
+    height: 100px;
+    border-width: $spinner-large-width;
+    border-style: solid;
+  }
+
+  &.medium {
+    width: 48px;
+    height: 48px;
+    border-width: $spinner-medium-width;
+    border-style: solid;
+  }
+
+  &.small {
+    width: 16px;
+    height: 16px;
+    border-width: $spinner-small-width;
+    border-style: solid;
+  }
+}
+
+.lds-ring div:nth-child(1) {
+  animation-delay: -0.45s;
+}
+
+.lds-ring div:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.lds-ring div:nth-child(3) {
+  animation-delay: -0.15s;
+}
+
+.lds-ring div:first-child {
+  &::after {
+    content: '';
+    border-radius: 50%;
+    background: $spinner-color;
+    position: absolute;
+    z-index: 99;
+  }
+
+  &.large::after {
+    right: 10px;
+    bottom: 9.3px;
+    width: 5.901px;
+    height: 5.901px;
+  }
+
+  &.medium::after {
+    right: 4px;
+    bottom: 3.3px;
+    width: 4px;
+    height: 4px;
+  }
+
+  &.small::after {
+    right: 0.7px;
+    bottom: 0.59px;
+    width: 2px;
+    height: 2px;
+  }
+}
+
+.lds-ring div:nth-child(4) {
+  &::before {
+    content: '';
+    border-radius: 50%;
+    background: $spinner-color;
+    display: block;
+    position: absolute;
+  }
+
+  &.large::before {
+    top: 9px;
+    left: 9.7px;
+    width: 5.901px;
+    height: 5.901px;
+  }
+
+  &.medium::before {
+    top: 4px;
+    left: 3.3px;
+    width: 4px;
+    height: 4px;
+  }
+
+  &.small::before {
+    top: 0.35px;
+    left: 0.9px;
+    width: 2px;
+    height: 2px;
+  }
+}
+
+@keyframes lds-ring {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

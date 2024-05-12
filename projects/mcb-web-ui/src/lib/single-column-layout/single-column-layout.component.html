@@ -1,0 +1,103 @@
+<div class="layout-wrapper">
+  <div class="header-wrapper" *ngIf="showHeader">
+    <dsm-header
+      [showUserMenu]="settings.showUserMenu"
+      [showSearch]="settings.showSearch"
+      [showBadge]="settings.showBadge"
+      [appName]="settings.applicationName"
+      [navigation]="settings.navigation"
+      [user]="settings.user"
+      [showPosition]="settings.showPosition"
+      [logo]="settings.logo"
+    ></dsm-header>
+  </div>
+
+  <div class="layout-body">
+    <dsm-grid columnSize="1">
+      <div
+        class="grid-tile col-md-12 col-sm-8 col-sm-4 single-column-container"
+      >
+        <div class="section-header">
+          <dsm-grid columnSize="2" [noMargin]="true">
+            <div
+              class="grid-tile col-md-4 col-sm-2 col-xs-4 back-btn-section"
+              *ngIf="backNavHandler"
+            >
+              <span class="back-handler">
+                <img src="assets/icons/general_Arrow_Left_Link.svg" />
+                <dsm-button
+                  variant="link"
+                  size="medium"
+                  (handleClick)="goToBackPage($event)"
+                >
+                  Back
+                </dsm-button>
+              </span>
+            </div>
+            <div class="grid-tile col-md-4 col-sm-4 col-xs-4 title-container">
+              <span
+                ><dsm-typography variant="h1">{{ title }}</dsm-typography></span
+              >
+              <span *ngIf="subtitle"
+                ><dsm-typography variant="body1">{{
+                  subtitle
+                }}</dsm-typography></span
+              >
+            </div>
+          </dsm-grid>
+        </div>
+
+        <dsm-grid columnSize="1" [noMargin]="true">
+          <div class="grid-tile col-md-4 col-sm-2 col-xs-0"></div>
+          <div class="grid-tile col-md-4 col-sm-4 col-xs-4 section-content">
+            <img
+              [src]="image"
+              *ngIf="showCoverImage"
+              class="content-cover-img"
+            />
+            <div class="content-body">
+              <ng-content></ng-content>
+            </div>
+            <div class="actions" *ngIf="!confirmButton">
+              <div class="action-btns" *ngIf="secondaryButton">
+                <dsm-button
+                  variant="secondary"
+                  size="large"
+                  [fullWidth]="true"
+                  (handleClick)="cancel($event)"
+                  >{{ secondaryBtnLabel }}</dsm-button
+                >
+              </div>
+              <div class="action-btns" *ngIf="primaryButton">
+                <dsm-button
+                  variant="primary"
+                  [fullWidth]="true"
+                  size="large"
+                  [disabled]="disableButton"
+                  (handleClick)="confirm($event)"
+                  >{{ primaryBtnLabel }}</dsm-button
+                >
+              </div>
+            </div>
+            <div class="single-action" *ngIf="confirmButton">
+              <div class="action-btns">
+                <dsm-button
+                  variant="confirm"
+                  size="large"
+                  [fullWidth]="true"
+                  [disabled]="disableButton"
+                  (handleClick)="confirm($event)"
+                  >{{ confirmBtnLabel }}</dsm-button
+                >
+              </div>
+            </div>
+          </div>
+        </dsm-grid>
+      </div>
+    </dsm-grid>
+  </div>
+
+  <div class="footer-wrapper" *ngIf="showFooter">
+    <dsm-footer [variant]="settings.footerType"></dsm-footer>
+  </div>
+</div>

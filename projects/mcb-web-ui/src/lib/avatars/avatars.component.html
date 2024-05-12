@@ -1,0 +1,16 @@
+<div class="stroke {{size}}" *ngIf="variant != 'image'">
+  <div class="icon-box {{size}}"></div>
+  <div class="{{variant}} {{size}}">
+    <img src="assets/icons/general_person_40px_2_filled.svg" class="colour {{size}}" *ngIf="variant == 'icon'">
+    <div *ngIf="variant == 'initials'" class="initial-bg {{size}}">
+      <dsm-typography color="white" variant="title" align="center" class="initials-text {{size}}">{{getInitials()}}
+      </dsm-typography>
+    </div>
+  </div>
+</div>
+
+<div class="image-container {{size}}" *ngIf="variant == 'image'">
+  <img [src]="sanitizedImg" alt="image" class="{{variant}} {{size}}">
+</div>
+
+<!-- "{{small ? '../../assets/images/avatar-image-24px-2x.png' : (medium ? '../../assets/images/avatar-image-32px-2x.png': '../../assets/images/2x-avatar-image-64px-2x.png' ) }}" -->

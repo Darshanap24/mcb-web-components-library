@@ -1,0 +1,4 @@
+<div class="typography {{variant}} {{align}} {{display}} {{color}} {{uppercase && uppercase == true ? 'caps' : ''}}"
+  [ngStyle]="{'font-family': fontFamily, 'font-weight': fontWeight, 'color': textColor}">
+  <ng-content></ng-content>
+</div>

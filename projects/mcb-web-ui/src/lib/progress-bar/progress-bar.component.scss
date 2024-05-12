@@ -1,0 +1,14 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+.horizontal-bar {
+  height: 4px;
+  border-radius: 2px;
+  background-color: #E7E7E7;
+
+  .buffer {
+    height: 4px;
+    background-color: #0B875D;
+    transition: 1s ease-in-out width;
+  }
+}

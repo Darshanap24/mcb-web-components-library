@@ -1,0 +1,22 @@
+@import '../../../../../dsm-token/dsm-styles.scss';
+@import "../../../assets/scss/main.scss";
+
+.divider {
+
+  &.dark {
+    background: #000000;
+  }
+
+  &.light {
+    background: #DFDFDF;
+  }
+
+  &.horizontal {
+    height: 1px;
+  }
+
+  &.vertical {
+    width: 1px;
+    height: 24px
+  }
+}
